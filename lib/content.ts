@@ -1,3 +1,5 @@
+import type { PhoneNumber } from "@/utils/analytics";
+
 export const locales = ["en", "ar"] as const;
 export type Locale = (typeof locales)[number];
 
@@ -23,7 +25,7 @@ type Card = {
   title: string;
   description: string;
   icon: string;
-  phoneContacts?: { label: string; number: string }[];
+  phoneContacts?: { label: string; number: Exclude<PhoneNumber, "0574302057"> }[];
   email?: string;
 };
 type Section = {

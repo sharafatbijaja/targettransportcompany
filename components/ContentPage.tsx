@@ -4,8 +4,16 @@ import { IconCard } from "@/components/IconCard";
 import { InquiryForm } from "@/components/InquiryForm";
 import { PageIntro } from "@/components/PageIntro";
 import { SocialIcons } from "@/components/SocialIcons";
+import { TrackedNumberLink } from "@/components/TrackedNumberLink";
 import Link from "next/link";
 import { getCopy, type Locale, type PageKey } from "@/lib/content";
+import type { Department, PhoneNumber } from "@/utils/analytics";
+
+const phoneDepartments: Record<Exclude<PhoneNumber, "0574302057">, Department> = {
+  "0540328480": "CEO",
+  "0564927110": "Operations",
+  "0504828229": "Bookings",
+};
 
 export function ContentPage({
   locale,
@@ -78,21 +86,33 @@ export function ContentPage({
                           <div className="contact-phone-entry" key={contact.number}>
                             <div className="contact-phone-heading">
                               <strong>{contact.label}</strong>
-                              <a className="contact-phone-number" href={`tel:${internationalNumber}`} dir="ltr">
+                              <TrackedNumberLink
+                                className="contact-phone-number"
+                                href={`tel:${internationalNumber}`}
+                                dir="ltr"
+                                phoneNumber={contact.number}
+                                channel="number_click"
+                                department={phoneDepartments[contact.number]}
+                                location="contact_page"
+                              >
                                 {contact.number}
-                              </a>
+                              </TrackedNumberLink>
                             </div>
                             <div className="contact-phone-actions" dir="ltr">
-                              <a
+                              <TrackedNumberLink
                                 className="contact-action-button"
                                 href={`tel:${internationalNumber}`}
                                 aria-label={locale === "ar"
                                   ? `اتصل بـ${contact.label} على ${contact.number}`
                                   : `Call ${contact.label} at ${contact.number}`}
+                                phoneNumber={contact.number}
+                                channel="call"
+                                department={phoneDepartments[contact.number]}
+                                location="contact_page"
                               >
                                 {locale === "ar" ? "اتصل" : "Call"}
-                              </a>
-                              <a
+                              </TrackedNumberLink>
+                              <TrackedNumberLink
                                 className="contact-action-button whatsapp-action"
                                 href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`}
                                 target="_blank"
@@ -100,9 +120,13 @@ export function ContentPage({
                                 aria-label={locale === "ar"
                                   ? `راسل ${contact.label} عبر واتساب على ${contact.number}`
                                   : `WhatsApp ${contact.label} at ${contact.number}`}
+                                phoneNumber={contact.number}
+                                channel="whatsapp"
+                                department={phoneDepartments[contact.number]}
+                                location="contact_page"
                               >
                                 WhatsApp
-                              </a>
+                              </TrackedNumberLink>
                             </div>
                           </div>
                         );

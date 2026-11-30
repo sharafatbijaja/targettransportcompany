@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { getCopy, type Locale } from "@/lib/content";
 import { whatsappNumber } from "@/lib/site";
+import { trackNumberLead } from "@/utils/analytics";
 
 type FormKind = "booking" | "partner" | "contact";
 
@@ -66,6 +67,7 @@ export function InquiryForm({
           ].join("\n"),
         )}`;
         form.reset();
+        trackNumberLead("0540328480", "whatsapp", "CEO", "other");
         window.location.assign(whatsappUrl);
       } catch {
         setStatus(labels.bookingSaveFailed);
