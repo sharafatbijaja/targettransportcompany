@@ -179,7 +179,7 @@ export function ContentPage({
               <div className="contact-office-image">
                 <Image
                   src="/images/target-transport-company-office.webp"
-                  alt={locale === "ar" ? "مكتب شركة تارغت ترانسبورت في الرياض" : "Target Transport Company office in Riyadh"}
+                  alt={locale === "ar" ? "مكتب شركة تارغت ترانسبورت في الرياض" : "Target Transport Company Office in Riyadh"}
                   width={1140}
                   height={878}
                   sizes="(max-width: 800px) 100vw, 40vw"
@@ -187,12 +187,12 @@ export function ContentPage({
                 />
               </div>
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1813.6486408534713!2d46.707128122269395!3d24.613436773206807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f057820bfe37b%3A0x3c010e6507acd828!2sAl%20Jaffal%20Commercial%20Center!5e0!3m2!1sen!2ssa!4v1795264855013!5m2!1sen!2ssa"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2653.8752124162756!2d46.70789481298056!3d24.613651046461424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f0582ed0ab0c1%3A0x6008361648e3d3b0!2sTarget%20Transport%20Company!5e1!3m2!1sen!2ssa!4v1795954639701!5m2!1sen!2ssa"
                 className="contact-location-map"
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="strict-origin-when-cross-origin"
-                title="Target Transport Company Location - Al Jaffal Commercial Center, Riyadh"
+                title="Target Transport Company - Al Jaffal Commercial Center, Riyadh"
               ></iframe>
             </div>
           </div>
