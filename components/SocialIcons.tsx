@@ -3,10 +3,11 @@
 import type { Locale } from "@/lib/content";
 import type { ReactNode } from "react";
 import {
+  getNumberTrackValue,
   trackNumberLead,
   type ClickLocation,
-  type ContactChannel,
   type Department,
+  type NumberTrackChannel,
   type PhoneNumber,
 } from "@/utils/analytics";
 
@@ -15,7 +16,7 @@ type SocialLink = {
   href: string;
   icon: ReactNode;
   phoneNumber?: PhoneNumber;
-  channel?: ContactChannel;
+  channel?: NumberTrackChannel;
   department?: Department;
   location?: ClickLocation;
 };
@@ -88,6 +89,9 @@ export function SocialIcons({ locale }: { locale: Locale }) {
           target="_blank"
           rel="noreferrer"
           aria-label={label}
+          data-track={phoneNumber && channel
+            ? getNumberTrackValue(phoneNumber, channel)
+            : undefined}
           onClick={phoneNumber && channel && department && location
             ? () => trackNumberLead(phoneNumber, channel, department, location)
             : undefined}

@@ -4,6 +4,7 @@ import { ArrowUp, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getCopy, type Locale } from "@/lib/content";
 import { whatsappNumber } from "@/lib/site";
+import { getNumberTrackValue } from "@/utils/analytics";
 
 export function FloatingActions({ locale }: { locale: Locale }) {
   const copy = getCopy(locale);
@@ -26,6 +27,7 @@ export function FloatingActions({ locale }: { locale: Locale }) {
         <a
           className="floating-whatsapp"
           href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`}
+          data-track={getNumberTrackValue(whatsappNumber, "whatsapp")}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={copy.ui.whatsapp}

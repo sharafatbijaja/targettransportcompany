@@ -6,6 +6,7 @@ import {
   type ClickLocation,
   type ContactChannel,
   type Department,
+  type NumberTrackValue,
   type PhoneNumber,
 } from "@/utils/analytics";
 
@@ -13,6 +14,7 @@ type TrackedNumberLinkProps = Omit<
   AnchorHTMLAttributes<HTMLAnchorElement>,
   "onClick"
 > & {
+  "data-track"?: NumberTrackValue;
   phoneNumber: PhoneNumber;
   channel: ContactChannel;
   department: Department;

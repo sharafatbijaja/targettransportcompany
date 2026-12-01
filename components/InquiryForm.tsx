@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { getCopy, type Locale } from "@/lib/content";
 import { whatsappNumber } from "@/lib/site";
-import { trackNumberLead } from "@/utils/analytics";
+import { getNumberTrackValue, trackNumberLead } from "@/utils/analytics";
 
 type FormKind = "booking" | "partner" | "contact";
 
@@ -210,7 +210,15 @@ export function InquiryForm({
             </label>
           </>
         )}
-        <button className="button button-primary form-submit" type="submit" disabled={isSubmitting}>
+        <button
+          className="button button-primary form-submit"
+          type="submit"
+          data-track={getNumberTrackValue(
+            kind === "booking" ? bookingWhatsappNumber : whatsappNumber,
+            "whatsapp",
+          )}
+          disabled={isSubmitting}
+        >
           {labels.submit}
         </button>
         <p className="form-status" role="status" aria-live="polite">{status}</p>

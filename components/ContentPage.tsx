@@ -7,7 +7,11 @@ import { SocialIcons } from "@/components/SocialIcons";
 import { TrackedNumberLink } from "@/components/TrackedNumberLink";
 import Link from "next/link";
 import { getCopy, type Locale, type PageKey } from "@/lib/content";
-import type { Department, PhoneNumber } from "@/utils/analytics";
+import {
+  getNumberTrackValue,
+  type Department,
+  type PhoneNumber,
+} from "@/utils/analytics";
 
 const phoneDepartments: Record<Exclude<PhoneNumber, "0574302057">, Department> = {
   "0540328480": "CEO",
@@ -81,6 +85,8 @@ export function ContentPage({
                         const message = locale === "ar"
                           ? "مرحباً، وصلت إليكم من موقع شركة تارجت ترانسبورت ولدي استفسار."
                           : "Hello, I came from the Target Transport website and have an enquiry.";
+                        const callTrackValue = getNumberTrackValue(contact.number, "call");
+                        const whatsappTrackValue = getNumberTrackValue(contact.number, "whatsapp");
 
                         return (
                           <div className="contact-phone-entry" key={contact.number}>
@@ -90,6 +96,7 @@ export function ContentPage({
                                 className="contact-phone-number"
                                 href={`tel:${internationalNumber}`}
                                 dir="ltr"
+                                data-track={callTrackValue}
                                 phoneNumber={contact.number}
                                 channel="number_click"
                                 department={phoneDepartments[contact.number]}
@@ -102,6 +109,7 @@ export function ContentPage({
                               <TrackedNumberLink
                                 className="contact-action-button"
                                 href={`tel:${internationalNumber}`}
+                                data-track={callTrackValue}
                                 aria-label={locale === "ar"
                                   ? `اتصل بـ${contact.label} على ${contact.number}`
                                   : `Call ${contact.label} at ${contact.number}`}
@@ -115,6 +123,7 @@ export function ContentPage({
                               <TrackedNumberLink
                                 className="contact-action-button whatsapp-action"
                                 href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`}
+                                data-track={whatsappTrackValue}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={locale === "ar"
