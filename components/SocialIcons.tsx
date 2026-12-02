@@ -93,7 +93,14 @@ export function SocialIcons({ locale }: { locale: Locale }) {
             ? getNumberTrackValue(phoneNumber, channel)
             : undefined}
           onClick={phoneNumber && channel && department && location
-            ? () => trackNumberLead(phoneNumber, channel, department, location)
+            ? () => {
+                const trackValue = getNumberTrackValue(phoneNumber, channel);
+                if (trackValue) {
+                  window.dataLayer = window.dataLayer || [];
+                  window.dataLayer.push({ event: trackValue });
+                }
+                trackNumberLead(phoneNumber, channel, department, location);
+              }
             : undefined}
         >
           {icon}

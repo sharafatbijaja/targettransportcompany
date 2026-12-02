@@ -26,12 +26,20 @@ export function TrackedNumberLink({
   channel,
   department,
   location,
+  "data-track": trackValue,
   ...anchorProps
 }: TrackedNumberLinkProps) {
   return (
     <a
       {...anchorProps}
-      onClick={() => trackNumberLead(phoneNumber, channel, department, location)}
+      data-track={trackValue}
+      onClick={() => {
+        if (trackValue) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: trackValue });
+        }
+        trackNumberLead(phoneNumber, channel, department, location);
+      }}
     />
   );
 }

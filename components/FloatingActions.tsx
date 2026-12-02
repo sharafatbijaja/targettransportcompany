@@ -13,6 +13,7 @@ export function FloatingActions({ locale }: { locale: Locale }) {
     locale === "ar"
       ? "مرحباً، أود الاستفسار عن خدمة النقل."
       : "Hello, I would like to ask about transportation services.";
+  const trackValue = getNumberTrackValue(whatsappNumber, "whatsapp");
 
   useEffect(() => {
     const updateVisibility = () => setVisible(window.scrollY > 420);
@@ -27,10 +28,16 @@ export function FloatingActions({ locale }: { locale: Locale }) {
         <a
           className="floating-whatsapp"
           href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`}
-          data-track={getNumberTrackValue(whatsappNumber, "whatsapp")}
+          data-track={trackValue}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={copy.ui.whatsapp}
+          onClick={() => {
+            if (trackValue) {
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({ event: trackValue });
+            }
+          }}
         >
           <MessageCircle size={22} aria-hidden="true" />
         </a>
