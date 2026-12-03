@@ -1096,6 +1096,25 @@ html[data-theme="dark"] .fleet-feature-art {
   max-width: 900px;
 }
 
+.offer-placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.offer-image-placeholder {
+  display: grid;
+  aspect-ratio: 16 / 10;
+  place-items: center;
+  border: 1px dashed color-mix(in srgb, var(--muted) 38%, var(--line));
+  border-radius: 12px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--surface-soft) 88%, transparent), var(--surface));
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
 .faq-list {
   border-top: 1px solid var(--line);
 }
@@ -1614,11 +1633,12 @@ html[data-theme="dark"] .service-card-grid .text-link:hover {
 }
 
 .footer-contact a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.footer-contact a:hover {
   color: var(--blue);
-  font-weight: 700;
 }
 
 .footer-bottom {
@@ -1639,7 +1659,7 @@ html[data-theme="dark"] .service-card-grid .text-link:hover {
 }
 
 .footer-credit svg {
-  color: #e25555;
+  color: var(--blue);
 }
 
 .footer-credit a {
@@ -1849,6 +1869,10 @@ html[data-theme="dark"] .service-card-grid .text-link:hover {
   .footer-inner,
   .footer-bottom {
     width: min(100% - 36px, 1160px);
+  }
+
+  .offer-placeholder-grid {
+    grid-template-columns: 1fr;
   }
 
   .contact-booking-cta {

@@ -164,6 +164,19 @@ export function ContentPage({
           </div>
         </section>
       ))}
+      {pageKey === "special-offers" && (
+        <section className="content-section section-muted offer-placeholder-section">
+          <div className="container">
+            <div className="offer-placeholder-grid" aria-label={locale === "ar" ? "أماكن صور العروض" : "Offer image placeholders"}>
+              {[0, 1, 2].map((index) => (
+                <div className="offer-image-placeholder" key={index} aria-hidden="true">
+                  <span>{locale === "ar" ? "صورة العرض" : "Offer image"}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       {pageKey !== "booking" && page.faqs && (
         <section className="content-section faq-section">
           <div className="container faq-container">

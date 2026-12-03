@@ -3,13 +3,20 @@ import type { PhoneNumber } from "@/utils/analytics";
 export const locales = ["en", "ar"] as const;
 export type Locale = (typeof locales)[number];
 
-export const pageKeys = [
+export const mainPageKeys = [
   "about",
   "services",
   "fleet",
   "booking",
   "partners",
   "contact",
+] as const;
+
+export const pageKeys = [
+  ...mainPageKeys,
+  "special-offers",
+  "faqs",
+  "terms",
 ] as const;
 export type PageKey = (typeof pageKeys)[number];
 
@@ -141,6 +148,9 @@ const en: Copy = {
       booking: "Booking & offers",
       partners: "Partners",
       contact: "Contact",
+      "special-offers": "Special Offers",
+      faqs: "FAQs",
+      terms: "Terms and Conditions",
     },
     language: "Language",
     theme: "Appearance",
@@ -345,6 +355,63 @@ const en: Copy = {
         ] },
       ],
     },
+    "special-offers": {
+      title: "Special Offers | Target Transport Company KSA",
+      description: "View available transportation offers and service promotions from Target Transport Company.",
+      eyebrow: "Special offers",
+      heading: "Transportation offers.",
+      intro: "Published offers will appear here. Availability and eligibility are confirmed with the company before booking.",
+      sections: [
+        {
+          eyebrow: "Current offers",
+          title: "Available promotions",
+          description: "No active promotion is currently published.",
+        },
+      ],
+    },
+    faqs: {
+      title: "FAQs | Target Transport Company KSA",
+      description: "Answers to common questions about transport bookings, vehicles, pricing, and service details.",
+      eyebrow: "Frequently asked questions",
+      heading: "Clear answers before you book.",
+      intro: "Find straightforward information about our transport services and booking process.",
+      sections: [],
+      faqs: [
+        { question: "How can I request a bus or Coaster?", answer: "Use the booking form to share your route, date, time, passenger count, and any special requirements." },
+        { question: "Is the vehicle and trip confirmed when I submit a request?", answer: "No. Fleet availability, final pricing, vehicle type, and travel terms must be confirmed by the company." },
+        { question: "What vehicle options are available?", answer: "Services include 22-seat Toyota Coasters, 51-seat Higer buses, and other vehicle options where available." },
+        { question: "Can I arrange daily or monthly transportation?", answer: "Yes. Daily, multi-day, and monthly transport requirements can be requested through the booking form." },
+        { question: "What information should I include in my request?", answer: "Include pickup and destination locations, travel date and time, passenger count, luggage, and any accessibility needs." },
+        { question: "How is the final price confirmed?", answer: "The company confirms the final price, vehicle, schedule, and booking terms after reviewing the trip details." },
+      ],
+    },
+    terms: {
+      title: "Terms and Conditions | Target Transport Company KSA",
+      description: "Booking, pricing, changes, cancellations, and service terms for Target Transport Company.",
+      eyebrow: "Terms and conditions",
+      heading: "Booking terms.",
+      intro: "These terms help set out how transport inquiries and confirmed bookings are handled.",
+      sections: [
+        {
+          eyebrow: "Booking",
+          title: "Confirming a trip",
+          cards: [
+            { title: "Inquiry only", description: "Submitting a booking form is a request and does not confirm a vehicle or trip.", icon: "clipboard-list" },
+            { title: "Written confirmation", description: "A booking is confirmed only after the company confirms availability, price, vehicle, schedule, and terms.", icon: "file-check-2" },
+            { title: "Accurate details", description: "Customers should provide correct route, date, passenger count, and contact information.", icon: "badge-check" },
+          ],
+        },
+        {
+          eyebrow: "Service",
+          title: "Pricing and changes",
+          cards: [
+            { title: "Price confirmation", description: "The final amount, included services, duration, and payment terms are confirmed before travel.", icon: "circle-check" },
+            { title: "Changes", description: "Route or schedule changes may affect availability and price and require company approval.", icon: "calendar-check-2" },
+            { title: "Cancellations", description: "Cancellation terms and any applicable charges are confirmed for the individual booking.", icon: "notebook-text" },
+          ],
+        },
+      ],
+    },
     partners: {
       title: "B2B Fleet Partnerships & Corporate Transport Contracts | Target Transport KSA",
       description: "Partner with Target Transport Company in Riyadh for corporate employee shuttles, travel & hospitality fleets, and mega-project event logistics across Saudi Arabia.",
@@ -412,6 +479,9 @@ const ar: Copy = {
       booking: "الحجز والعروض",
       partners: "الشركاء",
       contact: "اتصل بنا",
+      "special-offers": "العروض الخاصة",
+      faqs: "الأسئلة الشائعة",
+      terms: "الشروط والأحكام",
     },
     language: "اللغة",
     theme: "المظهر",
@@ -614,6 +684,63 @@ const ar: Copy = {
           { title: "اذكر الاحتياجات الخاصة", description: "أضف الأمتعة أو متطلبات سهولة الوصول أو مقاعد الأطفال.", icon: "list-plus" },
           { title: "انتظر التأكيد", description: "تحقق من السعر النهائي والمركبة وشروط الحجز قبل السفر.", icon: "circle-check" },
         ] },
+      ],
+    },
+    "special-offers": {
+      title: "العروض الخاصة | شركة تارغت ترانسبورت",
+      description: "اطلع على عروض النقل والعروض الترويجية المتاحة من شركة تارغت ترانسبورت.",
+      eyebrow: "العروض الخاصة",
+      heading: "عروض النقل.",
+      intro: "ستظهر العروض المنشورة هنا، ويُؤكد توفرها وشروطها مع الشركة قبل الحجز.",
+      sections: [
+        {
+          eyebrow: "العروض الحالية",
+          title: "العروض المتاحة",
+          description: "لا يوجد عرض نشط منشور حالياً.",
+        },
+      ],
+    },
+    faqs: {
+      title: "الأسئلة الشائعة | شركة تارغت ترانسبورت",
+      description: "إجابات عن الأسئلة الشائعة حول حجوزات النقل والمركبات والأسعار وتفاصيل الخدمة.",
+      eyebrow: "الأسئلة الشائعة",
+      heading: "إجابات واضحة قبل الحجز.",
+      intro: "معلومات مبسطة وواضحة عن خدمات النقل وطريقة الحجز.",
+      sections: [],
+      faqs: [
+        { question: "كيف أطلب حافلة أو كوستر؟", answer: "استخدم نموذج الحجز وأرسل المسار والتاريخ والوقت وعدد الركاب وأي متطلبات خاصة." },
+        { question: "هل يتأكد الحجز عند إرسال الطلب؟", answer: "لا. يجب أن تؤكد الشركة توفر الأسطول والسعر النهائي ونوع المركبة وشروط السفر." },
+        { question: "ما أنواع المركبات المتاحة؟", answer: "تشمل الخدمات حافلات تويوتا كوستر بسعة 22 راكباً وحافلات هايجر بسعة 51 راكباً ومركبات أخرى عند توفرها." },
+        { question: "هل يمكن تنظيم نقل يومي أو شهري؟", answer: "نعم، يمكن طلب النقل اليومي أو متعدد الأيام أو الشهري من خلال نموذج الحجز." },
+        { question: "ما المعلومات المطلوبة في طلب الحجز؟", answer: "أرسل مواقع الانطلاق والوجهة وتاريخ السفر والوقت وعدد الركاب وحجم الأمتعة وأي احتياجات خاصة." },
+        { question: "كيف يتم تأكيد السعر النهائي؟", answer: "تؤكد الشركة السعر النهائي والمركبة والجدول وشروط الحجز بعد مراجعة تفاصيل الرحلة." },
+      ],
+    },
+    terms: {
+      title: "الشروط والأحكام | شركة تارغت ترانسبورت",
+      description: "شروط الحجز والأسعار والتغييرات والإلغاء وخدمة شركة تارغت ترانسبورت.",
+      eyebrow: "الشروط والأحكام",
+      heading: "شروط الحجز.",
+      intro: "توضح هذه الشروط طريقة التعامل مع استفسارات النقل والحجوزات المؤكدة.",
+      sections: [
+        {
+          eyebrow: "الحجز",
+          title: "تأكيد الرحلة",
+          cards: [
+            { title: "طلب استفسار", description: "إرسال نموذج الحجز يعتبر طلباً ولا يؤكد المركبة أو الرحلة.", icon: "clipboard-list" },
+            { title: "التأكيد الكتابي", description: "يتم تأكيد الحجز فقط بعد موافقة الشركة على التوفر والسعر والمركبة والجدول والشروط.", icon: "file-check-2" },
+            { title: "دقة البيانات", description: "يجب إدخال المسار والتاريخ وعدد الركاب وبيانات التواصل بشكل صحيح.", icon: "badge-check" },
+          ],
+        },
+        {
+          eyebrow: "الخدمة",
+          title: "الأسعار والتغييرات",
+          cards: [
+            { title: "تأكيد السعر", description: "يُؤكد المبلغ النهائي والخدمات المشمولة والمدة وشروط الدفع قبل السفر.", icon: "circle-check" },
+            { title: "التغييرات", description: "قد تؤثر تغييرات المسار أو الجدول على التوفر والسعر وتحتاج إلى موافقة الشركة.", icon: "calendar-check-2" },
+            { title: "الإلغاء", description: "تُحدد شروط الإلغاء وأي رسوم مطابقة للحجز الفردي.", icon: "notebook-text" },
+          ],
+        },
       ],
     },
     partners: {

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
-import { getCopy, pageKeys, type Locale } from "@/lib/content";
+import { getCopy, mainPageKeys, type Locale } from "@/lib/content";
 
 type Theme = "light" | "dark" | "system";
 
@@ -104,7 +104,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           >
             {copy.ui.home}
           </Link>
-          {pageKeys.map((key) => (
+          {mainPageKeys.map((key) => (
             <Link
               key={key}
               href={`/${locale}/${key}`}

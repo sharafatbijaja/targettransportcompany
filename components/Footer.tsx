@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight, Heart } from "lucide-react";
+import { Code2 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { SocialIcons } from "@/components/SocialIcons";
-import { getCopy, pageKeys, type Locale } from "@/lib/content";
+import { getCopy, mainPageKeys, type Locale } from "@/lib/content";
 
 export function Footer({ locale }: { locale: Locale }) {
   const copy = getCopy(locale);
@@ -20,23 +20,22 @@ export function Footer({ locale }: { locale: Locale }) {
         <nav className="footer-nav" aria-label={locale === "ar" ? "روابط الموقع" : "Site links"}>
           <strong>{locale === "ar" ? "استكشف" : "Explore"}</strong>
           <Link href={`/${locale}`}>{copy.ui.home}</Link>
-          {pageKeys.map((key) => (
+          {mainPageKeys.map((key) => (
             <Link key={key} href={`/${locale}/${key}`}>{copy.ui.nav[key]}</Link>
           ))}
         </nav>
         <div className="footer-contact">
           <strong>{copy.ui.nav.contact}</strong>
-          <p>{locale === "ar" ? "بيانات التواصل المعتمدة ستضاف هنا." : "Verified company contact details will be added here."}</p>
-          <Link href={`/${locale}/contact`}>
-            {copy.ui.book}<ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
+          <Link href={`/${locale}/special-offers`}>{copy.ui.nav["special-offers"]}</Link>
+          <Link href={`/${locale}/faqs`}>{copy.ui.nav.faqs}</Link>
+          <Link href={`/${locale}/terms`}>{copy.ui.nav.terms}</Link>
         </div>
       </div>
       <div className="footer-bottom">
         <span>© {copy.ui.brand}</span>
         <span className="footer-credit">
           {locale === "ar" ? "تم التطوير بـ" : "Made with"}
-          <Heart size={14} fill="currentColor" aria-label={locale === "ar" ? "حب" : "love"} />
+          <Code2 size={14} aria-label={locale === "ar" ? "برمجة" : "code"} />
           {locale === "ar" ? "بواسطة" : "by"}
           <a href="https://bijaja.vercel.app/" target="_blank" rel="noreferrer">Developer</a>
         </span>
