@@ -6,13 +6,23 @@ import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeInitScript } from "@/components/ThemeInitScript";
 import { isLocale, locales } from "@/lib/content";
-import { siteUrl } from "@/lib/site";
+import { siteImageUrl, siteUrl } from "@/lib/site";
 import "../globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Target Transport Company KSA",
+  description: "Transportation information and inquiries for Target Transport Company KSA.",
   robots: { index: true, follow: true },
+  openGraph: {
+    title: "Target Transport Company KSA",
+    description: "Transportation information and inquiries for Target Transport Company KSA.",
+    url: siteUrl,
+    siteName: "Target Transport Company KSA",
+    locale: "en_US",
+    type: "website",
+    images: [siteImageUrl],
+  },
 };
 
 export function generateStaticParams() {

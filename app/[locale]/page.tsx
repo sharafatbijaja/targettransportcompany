@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HomePage } from "@/components/HomePage";
 import { getCopy, locales, type Locale } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
-import { siteUrl } from "@/lib/site";
+import { siteImageUrl, siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -27,10 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: copy.home.title,
       description: copy.home.description,
-      ...(siteUrl ? { url: new URL(path, siteUrl).toString() } : {}),
+      url: new URL(path, siteUrl).toString(),
       siteName: copy.ui.brand,
-      locale: safeLocale === "ar" ? "ar_SA" : "en",
+      locale: safeLocale === "ar" ? "ar_SA" : "en_US",
       type: "website",
+      images: [siteImageUrl],
     },
     twitter: { card: "summary", title: copy.home.title, description: copy.home.description },
   };
@@ -48,8 +49,18 @@ export default async function Page({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: copy.ui.brand,
-    ...(siteUrl ? { url: siteUrl } : {}),
+    url: siteUrl,
+    image: siteImageUrl,
     description: copy.home.description,
+    telephone: "+966540328480",
+    email: "targettransportcompanyksa@gmail.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Office No. 74, Al-Jaffal Commercial Center, King Fahad Branch Road, Utaiqah",
+      addressLocality: "Riyadh",
+      addressRegion: "Riyadh Province",
+      addressCountry: "SA",
+    },
     areaServed: [
       "Riyadh", "Dammam", "Jeddah", "Makkah", "Madinah",
       "Taif", "Tabuk", "Hafar Al Batin", "Abha",
@@ -89,28 +100,33 @@ export default async function Page({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "TransportService",
     name: copy.ui.brand,
-    ...(siteUrl ? { url: siteUrl } : {}),
+    url: siteUrl,
     description: copy.home.description,
     areaServed: [
       "Riyadh", "Dammam", "Jeddah", "Makkah", "Madinah",
       "Taif", "Tabuk", "Hafar Al Batin", "Abha",
     ],
   };
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: copy.home.faqs.map((faq) => ({
+  const faqEntities = copy.home.faqs
+    .filter((faq) => faq.question.trim() && faq.answer.trim())
+    .map((faq) => ({
       "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  };
+      name: faq.question.trim(),
+      acceptedAnswer: { "@type": "Answer", text: faq.answer.trim() },
+    }));
+  const faqSchema = faqEntities.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqEntities,
+      }
+    : null;
 
   return (
     <>
       <JsonLd data={organization} />
       <JsonLd data={transportServiceSchema} />
-      <JsonLd data={faqSchema} />
+      {faqSchema && <JsonLd data={faqSchema} />}
       <HomePage locale={locale} />
     </>
   );

@@ -12,6 +12,10 @@ if (
 }
 
 export const siteUrl = configuredSiteUrl.toString().replace(/\/+$/, "");
+export const siteImageUrl = new URL(
+  "/images/target-transport-company-img.jpeg",
+  siteUrl,
+).toString();
 
 export const whatsappNumber =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";

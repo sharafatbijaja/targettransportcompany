@@ -10,7 +10,7 @@ import {
   locales,
   pageKeys,
 } from "@/lib/content";
-import { siteUrl } from "@/lib/site";
+import { siteImageUrl, siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -50,10 +50,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       openGraph: {
         title: contactTitle,
         description: contactDescription,
-        ...(siteUrl ? { url: new URL(path, siteUrl).toString() } : {}),
+        url: canonical,
         siteName: getCopy(locale).ui.brand,
-        locale: locale === "ar" ? "ar_SA" : "en",
+        locale: locale === "ar" ? "ar_SA" : "en_US",
         type: "website",
+        images: [siteImageUrl],
       },
       twitter: { card: "summary", title: contactTitle, description: contactDescription },
     };
@@ -75,10 +76,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       openGraph: {
         title: page.title,
         description: page.description,
-        ...(siteUrl ? { url: new URL(path, siteUrl).toString() } : {}),
+        url: canonical,
         siteName: getCopy(locale).ui.brand,
-        locale: locale === "ar" ? "ar_SA" : "en",
+        locale: locale === "ar" ? "ar_SA" : "en_US",
         type: "website",
+        images: [siteImageUrl],
       },
       twitter: { card: "summary", title: page.title, description: page.description },
     };
@@ -99,10 +101,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: page.title,
       description: page.description,
-      ...(siteUrl ? { url: new URL(path, siteUrl).toString() } : {}),
+      url: canonical,
       siteName: getCopy(locale).ui.brand,
-      locale: locale === "ar" ? "ar_SA" : "en",
+      locale: locale === "ar" ? "ar_SA" : "en_US",
       type: "website",
+      images: [siteImageUrl],
     },
     twitter: { card: "summary", title: page.title, description: page.description },
   };
@@ -128,19 +131,27 @@ async function PageContent({ params }: Props) {
   const serviceSchema =
     slug === "services"
       ? page.sections.slice(0, 2).flatMap((section) =>
-          section.cards?.map((card) => ({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            name: card.title,
-            description: card.description,
-            areaServed,
-            serviceType: section.title,
-            provider: {
-              "@type": "Organization",
-              name: getCopy(locale).ui.brand,
-              ...(siteUrl ? { url: siteUrl } : {}),
-            },
-          })) ?? [],
+          (section.cards ?? []).flatMap((card) => {
+            const name = card.title.trim();
+            const description = card.description?.trim();
+            const serviceType = section.title.trim();
+            if (!name || !description || !serviceType) return [];
+
+            return [{
+              "@context": "https://schema.org",
+              "@type": "Service",
+              name,
+              description,
+              url: new URL(`/${locale}/services`, siteUrl).toString(),
+              areaServed,
+              serviceType,
+              provider: {
+                "@type": "Organization",
+                name: getCopy(locale).ui.brand,
+                url: siteUrl,
+              },
+            }];
+          }),
         )
       : [];
   const fleetSchema = slug === "fleet"
@@ -158,6 +169,8 @@ async function PageContent({ params }: Props) {
               description: locale === "ar"
                 ? "حافلة هايجر كبيرة بسعة 51 راكباً، مع سائق ووقود."
                 : "Full-size 51-seat Higer bus rental with driver and fuel.",
+              url: new URL(`/${locale}/fleet`, siteUrl).toString(),
+              image: siteImageUrl,
               offers: {
                 "@type": "Offer",
                 price: 17000,
@@ -175,6 +188,8 @@ async function PageContent({ params }: Props) {
               description: locale === "ar"
                 ? "تويوتا كوستر بسعة 22 راكباً، مع سائق ووقود."
                 : "22-seat Toyota Coaster rental with driver and fuel.",
+              url: new URL(`/${locale}/fleet`, siteUrl).toString(),
+              image: siteImageUrl,
               offers: [
                 {
                   "@type": "Offer",
@@ -194,15 +209,18 @@ async function PageContent({ params }: Props) {
         ],
       }
     : null;
-  const faqSchema = page.faqs?.length
+  const faqEntities = page.faqs
+    ?.filter((faq) => faq.question.trim() && faq.answer.trim())
+    .map((faq) => ({
+      "@type": "Question",
+      name: faq.question.trim(),
+      acceptedAnswer: { "@type": "Answer", text: faq.answer.trim() },
+    }));
+  const faqSchema = faqEntities?.length
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: page.faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: { "@type": "Answer", text: faq.answer },
-        })),
+        mainEntity: faqEntities,
       }
     : null;
   const breadcrumbSchema = {
@@ -231,6 +249,7 @@ async function PageContent({ params }: Props) {
         name: locale === "ar" ? "شركة تارجت للنقل" : "Target Transport Company",
         alternateName: "Target Transport Company Riyadh KSA",
         url: siteUrl ?? "https://www.targettransportcompany.sa",
+        image: siteImageUrl,
         address: {
           "@type": "PostalAddress",
           addressLocality: "Riyadh",
@@ -246,6 +265,7 @@ async function PageContent({ params }: Props) {
           itemOffered: {
             "@type": "Service",
             name: locale === "ar" ? "تأجير أسطول حافلات في المملكة العربية السعودية" : "Bus and fleet rental across Saudi Arabia",
+            url: new URL(`/${locale}/services`, siteUrl).toString(),
           },
         },
         description: locale === "ar"
@@ -263,6 +283,8 @@ async function PageContent({ params }: Props) {
     mainEntity: {
       "@type": "Organization",
       "@id": siteUrl ? `${siteUrl}/#organization` : "https://www.targettransportcompany.sa/#organization",
+      name: locale === "ar" ? "شركة تارجت للنقل" : "Target Transport Company",
+      url: siteUrl,
     },
   } : null;
   const contactSchema = slug === "contact" ? [
@@ -277,6 +299,8 @@ async function PageContent({ params }: Props) {
         "@type": "LocalBusiness",
         "@id": siteUrl ? `${siteUrl}/#location` : "https://www.targettransportcompany.sa/#location",
         name: "Target Transport Company",
+        url: siteUrl,
+        image: siteImageUrl,
         telephone: "+966540328480",
         email: "targettransportcompanyksa@gmail.com",
         address: {
@@ -303,6 +327,7 @@ async function PageContent({ params }: Props) {
       "@id": siteUrl ? `${siteUrl}/#location` : "https://www.targettransportcompany.sa/#location",
       name: "Target Transport Company",
       url: siteUrl ?? "https://www.targettransportcompany.sa",
+      image: siteImageUrl,
       telephone: "+966540328480",
       email: "targettransportcompanyksa@gmail.com",
       address: {
