@@ -6,12 +6,11 @@ import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeInitScript } from "@/components/ThemeInitScript";
 import { isLocale, locales } from "@/lib/content";
+import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(siteUrl),
   title: "Target Transport Company KSA",
   robots: { index: true, follow: true },
 };

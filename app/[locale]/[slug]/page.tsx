@@ -227,10 +227,10 @@ async function PageContent({ params }: Props) {
     ? {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "@id": siteUrl ? `${siteUrl}/#organization` : "https://targettransportcompany.sa/#organization",
+        "@id": siteUrl ? `${siteUrl}/#organization` : "https://www.targettransportcompany.sa/#organization",
         name: locale === "ar" ? "شركة تارجت للنقل" : "Target Transport Company",
         alternateName: "Target Transport Company Riyadh KSA",
-        url: siteUrl ?? "https://targettransportcompany.sa",
+        url: siteUrl ?? "https://www.targettransportcompany.sa",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Riyadh",
@@ -262,7 +262,7 @@ async function PageContent({ params }: Props) {
     ...(siteUrl ? { url: new URL(`/${locale}/about`, siteUrl).toString() } : {}),
     mainEntity: {
       "@type": "Organization",
-      "@id": siteUrl ? `${siteUrl}/#organization` : "https://targettransportcompany.sa/#organization",
+      "@id": siteUrl ? `${siteUrl}/#organization` : "https://www.targettransportcompany.sa/#organization",
     },
   } : null;
   const contactSchema = slug === "contact" ? [
@@ -275,7 +275,7 @@ async function PageContent({ params }: Props) {
       ...(siteUrl ? { url: new URL(`/${locale}/contact`, siteUrl).toString() } : {}),
       mainEntity: {
         "@type": "LocalBusiness",
-        "@id": siteUrl ? `${siteUrl}/#location` : "https://targettransportcompany.sa/#location",
+        "@id": siteUrl ? `${siteUrl}/#location` : "https://www.targettransportcompany.sa/#location",
         name: "Target Transport Company",
         telephone: "+966540328480",
         email: "targettransportcompanyksa@gmail.com",
@@ -300,9 +300,9 @@ async function PageContent({ params }: Props) {
     {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
-      "@id": siteUrl ? `${siteUrl}/#location` : "https://targettransportcompany.sa/#location",
+      "@id": siteUrl ? `${siteUrl}/#location` : "https://www.targettransportcompany.sa/#location",
       name: "Target Transport Company",
-      url: siteUrl ?? "https://targettransportcompany.sa",
+      url: siteUrl ?? "https://www.targettransportcompany.sa",
       telephone: "+966540328480",
       email: "targettransportcompanyksa@gmail.com",
       address: {
