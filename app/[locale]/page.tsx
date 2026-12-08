@@ -1,7 +1,7 @@
 import { HomePage } from "@/components/HomePage";
 import { getCopy, locales, type Locale } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
-import { createPageMetadata } from "@/lib/seo";
+import { createBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -33,10 +33,16 @@ export default async function Page({ params }: Props) {
         mainEntity: faqEntities,
       }
     : null;
+  const breadcrumbSchema = createBreadcrumbSchema(
+    locale,
+    locale === "ar" ? "الرئيسية" : "Home",
+    `/${locale}`,
+  );
 
   return (
     <>
       {faqSchema && <JsonLd data={faqSchema} />}
+      <JsonLd data={breadcrumbSchema} />
       <HomePage locale={locale} />
     </>
   );

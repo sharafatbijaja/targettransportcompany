@@ -6,7 +6,7 @@ import { isLocale, locales } from "@/lib/content";
 import {
   createBreadcrumbSchema,
   createPageMetadata,
-  createProductOfferSchema,
+  createFleetServiceSchema,
   fleetDetailKeys,
   isFleetDetailKey,
 } from "@/lib/seo";
@@ -46,7 +46,7 @@ async function VehicleDetails({ params }: Props) {
   const vehicleKey = vehicle;
   const details = getFleetVehicle(locale, vehicleKey);
   const path = `/${locale}/fleet/${vehicleKey}`;
-  const product = createProductOfferSchema({
+  const service = createFleetServiceSchema({
     locale,
     name: details.name,
     description: details.description,
@@ -63,7 +63,7 @@ async function VehicleDetails({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={product} />
+      <JsonLd data={service} />
       <JsonLd data={breadcrumb} />
       <FleetVehiclePage locale={locale} vehicleKey={vehicleKey} />
     </>

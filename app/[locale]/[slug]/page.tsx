@@ -78,11 +78,14 @@ async function PageContent({ params }: Props) {
             "@type": "ListItem",
             position: 1,
             item: {
-              "@type": "Product",
+              "@type": "Service",
               name: locale === "ar" ? "حافلة هايجر (51 راكب)" : "Higer Bus (51-Seater)",
               description: locale === "ar"
                 ? "حافلة هايجر كبيرة بسعة 51 راكباً، مع سائق ووقود."
                 : "Full-size 51-seat Higer bus rental with driver and fuel.",
+              serviceType: locale === "ar" ? "تأجير حافلات" : "Bus rental",
+              provider: { "@id": `${siteUrl}/#location` },
+              areaServed: "Saudi Arabia",
               url: new URL(`/${locale}/fleet/higer-51-seater-bus`, siteUrl).toString(),
               image: new URL("/images/higer-bus-51seats.webp", siteUrl).toString(),
               offers: {
@@ -97,11 +100,14 @@ async function PageContent({ params }: Props) {
             "@type": "ListItem",
             position: 2,
             item: {
-              "@type": "Product",
+              "@type": "Service",
               name: locale === "ar" ? "تويوتا كوستر (22 راكب)" : "Toyota Coaster (22-Seater)",
               description: locale === "ar"
                 ? "تويوتا كوستر بسعة 22 راكباً، مع سائق ووقود."
                 : "22-seat Toyota Coaster rental with driver and fuel.",
+              serviceType: locale === "ar" ? "تأجير حافلات" : "Bus rental",
+              provider: { "@id": `${siteUrl}/#location` },
+              areaServed: "Saudi Arabia",
               url: new URL(`/${locale}/fleet/toyota-coaster-22-seater`, siteUrl).toString(),
               image: new URL("/images/toyota-coaster-2026.webp", siteUrl).toString(),
               offers: [
@@ -124,11 +130,14 @@ async function PageContent({ params }: Props) {
             "@type": "ListItem",
             position: 3,
             item: {
-              "@type": "Product",
+              "@type": "Service",
               name: locale === "ar" ? "تويوتا كوستر (30 راكباً)" : "Toyota Coaster (30-Seater)",
               description: locale === "ar"
                 ? "باص كوستر بسعة 30 راكباً بعقد مخصص، مع سائق ووقود."
                 : "30-seat Toyota Coaster available on a custom contract with driver and fuel.",
+              serviceType: locale === "ar" ? "تأجير حافلات" : "Bus rental",
+              provider: { "@id": `${siteUrl}/#location` },
+              areaServed: "Saudi Arabia",
               url: new URL(`/${locale}/fleet/toyota-coaster-30-seater`, siteUrl).toString(),
               image: new URL("/images/toyota-coaster-2026.webp", siteUrl).toString(),
               offers: {

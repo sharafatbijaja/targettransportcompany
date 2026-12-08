@@ -42,7 +42,7 @@ export default async function LocaleLayout({
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} suppressHydrationWarning data-scroll-behavior="smooth">
       <body>
         <ThemeInitScript />
-        <JsonLd data={createBusinessEntityGraph()} />
+        <JsonLd data={createBusinessEntityGraph(locale)} />
         <SiteHeader locale={locale} />
         {children}
         <Footer locale={locale} />

@@ -7,10 +7,15 @@ import {
 import { serviceCities, type ServiceCity } from "@/lib/service-areas";
 import { businessNap, siteImageUrl, siteUrl } from "@/lib/site";
 
-export function createBusinessEntityGraph(): Record<string, unknown> {
+export function createBusinessEntityGraph(locale: Locale): Record<string, unknown> {
   const organizationId = `${siteUrl}/#organization`;
   const locationId = `${siteUrl}/#location`;
   const serviceId = `${siteUrl}/#transport-service`;
+  const fleetServiceIds = {
+    coaster22: `${siteUrl}/#toyota-coaster-22-seater-rental`,
+    coaster30: `${siteUrl}/#toyota-coaster-30-seater-rental`,
+    higer51: `${siteUrl}/#higer-51-seater-bus-rental`,
+  };
   const areaServed = [
     { "@type": "Country", name: "Saudi Arabia" },
     ...serviceCities.map((city) => ({
@@ -106,6 +111,7 @@ export function createBusinessEntityGraph(): Record<string, unknown> {
                 unitText: "MONTH",
               },
               description: "Driver and fuel included; VAT excluded.",
+              itemOffered: { "@type": "Service", "@id": fleetServiceIds.coaster22 },
             },
             {
               "@type": "Offer",
@@ -119,6 +125,7 @@ export function createBusinessEntityGraph(): Record<string, unknown> {
                 unitText: "DAY",
               },
               description: "Driver and fuel included; VAT excluded.",
+              itemOffered: { "@type": "Service", "@id": fleetServiceIds.coaster22 },
             },
             {
               "@type": "Offer",
@@ -132,15 +139,50 @@ export function createBusinessEntityGraph(): Record<string, unknown> {
                 unitText: "MONTH",
               },
               description: "Driver and fuel included; VAT excluded.",
+              itemOffered: { "@type": "Service", "@id": fleetServiceIds.higer51 },
             },
             {
               "@type": "Offer",
               name: "Toyota Coaster 30-seater",
               description:
                 "Driver and fuel included; VAT excluded. Price set by custom contract.",
+              itemOffered: { "@type": "Service", "@id": fleetServiceIds.coaster30 },
             },
           ],
         },
+      },
+      {
+        "@type": "Service",
+        "@id": fleetServiceIds.coaster22,
+        name: locale === "ar" ? "تويوتا كوستر 22 راكباً" : "Toyota Coaster 22-Seater",
+        description: locale === "ar"
+          ? "تأجير كوستر 22 راكباً لنقل الموظفين والمجموعات."
+          : "22-seat Toyota Coaster rental for staff transport and groups.",
+        serviceType: locale === "ar" ? "تأجير حافلات" : "Bus rental",
+        provider: { "@id": locationId },
+        areaServed: "Saudi Arabia",
+      },
+      {
+        "@type": "Service",
+        "@id": fleetServiceIds.coaster30,
+        name: locale === "ar" ? "تويوتا كوستر 30 راكباً" : "Toyota Coaster 30-Seater",
+        description: locale === "ar"
+          ? "تأجير كوستر 30 راكباً بعقد مخصص لنقل الموظفين والمجموعات."
+          : "Custom-contract 30-seat Toyota Coaster rental for staff transport and groups.",
+        serviceType: locale === "ar" ? "تأجير حافلات" : "Bus rental",
+        provider: { "@id": locationId },
+        areaServed: "Saudi Arabia",
+      },
+      {
+        "@type": "Service",
+        "@id": fleetServiceIds.higer51,
+        name: locale === "ar" ? "حافلة هايجر 51 راكباً" : "Higer 51-Seater Bus",
+        description: locale === "ar"
+          ? "تأجير حافلة هايجر 51 راكباً لنقل الموظفين والمجموعات."
+          : "51-seat Higer bus rental for staff transport and groups.",
+        serviceType: locale === "ar" ? "تأجير حافلات" : "Bus rental",
+        provider: { "@id": locationId },
+        areaServed: "Saudi Arabia",
       },
     ],
   };
@@ -511,30 +553,42 @@ export function createBreadcrumbSchema(
   pageName: string,
   pagePath: string,
 ) {
+  const homeUrl = new URL(`/${locale}`, siteUrl).toString();
+  const currentUrl = new URL(pagePath, siteUrl).toString();
+  const itemListElement = currentUrl === homeUrl
+    ? [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: locale === "ar" ? "الرئيسية" : "Home",
+          item: homeUrl,
+        },
+      ]
+    : [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: locale === "ar" ? "الرئيسية" : "Home",
+          item: homeUrl,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: pageName,
+          item: currentUrl,
+        },
+      ];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: locale === "ar" ? "الرئيسية" : "Home",
-        item: new URL(`/${locale}`, siteUrl).toString(),
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: pageName,
-        item: new URL(pagePath, siteUrl).toString(),
-      },
-    ],
+    itemListElement,
   };
 }
 
-export function createProductOfferSchema({
+export function createFleetServiceSchema({
   locale,
   name,
-  description: productDescription,
+  description,
   image,
   url,
   monthlyPrice,
@@ -548,7 +602,7 @@ export function createProductOfferSchema({
   monthlyPrice?: number;
   dailyPrice?: number;
 }) {
-  type ProductOffer = {
+  type FleetServiceOffer = {
     "@type": "Offer";
     price?: number;
     priceCurrency?: string;
@@ -573,8 +627,8 @@ export function createProductOfferSchema({
     description: locale === "ar"
       ? "يشمل السائق والوقود؛ ضريبة القيمة المضافة غير مشمولة."
       : "Driver and fuel included; VAT excluded.",
-  }) satisfies ProductOffer;
-  const offers: ProductOffer[] = [
+  }) satisfies FleetServiceOffer;
+  const offers: FleetServiceOffer[] = [
     ...(monthlyPrice ? [offer(monthlyPrice, "MONTH")] : []),
     ...(dailyPrice ? [offer(dailyPrice, "DAY")] : []),
   ];
@@ -589,12 +643,14 @@ export function createProductOfferSchema({
 
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "Service",
     name,
-    description: productDescription,
+    description,
     image,
     url,
-    brand: { "@type": "Brand", name: "Target Transport Company" },
+    serviceType: locale === "ar" ? "تأجير حافلات" : "Bus rental",
+    provider: { "@id": `${siteUrl}/#location` },
+    areaServed: "Saudi Arabia",
     offers,
   };
 }
