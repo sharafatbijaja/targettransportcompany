@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { FleetVehiclePage } from "@/components/FleetVehiclePage";
 import { JsonLd } from "@/components/JsonLd";
 import { isLocale, locales } from "@/lib/content";
@@ -28,7 +29,15 @@ export async function generateMetadata({ params }: Props) {
   return createPageMetadata(locale, vehicle);
 }
 
-export default async function Page({ params }: Props) {
+export default function Page({ params }: Props) {
+  return (
+    <Suspense fallback={null}>
+      <VehicleDetails params={params} />
+    </Suspense>
+  );
+}
+
+async function VehicleDetails({ params }: Props) {
   const { locale, vehicle } = await params;
   if (!isLocale(locale) || !isFleetDetailKey(vehicle)) {
     notFound();
