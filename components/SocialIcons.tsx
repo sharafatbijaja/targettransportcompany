@@ -79,10 +79,20 @@ const socialLinks: SocialLink[] = [
   },
 ];
 
-export function SocialIcons({ locale }: { locale: Locale }) {
+export function SocialIcons({
+  locale,
+  includeContactActions = true,
+}: {
+  locale: Locale;
+  includeContactActions?: boolean;
+}) {
+  const links = includeContactActions
+    ? socialLinks
+    : socialLinks.filter((link) => !link.phoneNumber);
+
   return (
     <nav className="footer-socials" aria-label={locale === "ar" ? "تابعنا" : "Follow us"}>
-      {socialLinks.map(({ label, icon, href, phoneNumber, channel, department, location }) => (
+      {links.map(({ label, icon, href, phoneNumber, channel, department, location }) => (
         <a
           key={label}
           href={href}

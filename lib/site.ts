@@ -17,5 +17,38 @@ export const siteImageUrl = new URL(
   siteUrl,
 ).toString();
 
+export const businessNap = {
+  name: "Target Transport Company",
+  address:
+    "Office No. 74, Al-Jaffal Commercial Center, King Fahad Branch Road, Utaiqah, Riyadh, Saudi Arabia",
+  streetAddress:
+    "Office No. 74, Al-Jaffal Commercial Center, King Fahad Branch Road, Utaiqah",
+  locality: "Riyadh",
+  region: "Riyadh Province",
+  country: "SA",
+  phone: "+966540328480",
+  email: "targettransportcompanyksa@gmail.com",
+  contacts: [
+    {
+      label: { en: "CEO / Management", ar: "الرئيس التنفيذي / الإدارة" },
+      number: "0540328480",
+      contactType: "management",
+    },
+    {
+      label: { en: "Operations & Support", ar: "العمليات والدعم" },
+      number: "0564927110",
+      contactType: "customer support",
+    },
+    {
+      label: {
+        en: "Bookings, Rates & Client Deals",
+        ar: "الحجوزات والأسعار واتفاقيات العملاء",
+      },
+      number: "0504828229",
+      contactType: "sales",
+    },
+  ],
+} as const;
+
 export const whatsappNumber =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";

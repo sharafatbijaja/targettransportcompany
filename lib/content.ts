@@ -1,4 +1,6 @@
 import type { PhoneNumber } from "@/utils/analytics";
+import type { IndustryServiceSlug } from "@/lib/industry-services";
+import { businessNap } from "@/lib/site";
 
 export const locales = ["en", "ar"] as const;
 export type Locale = (typeof locales)[number];
@@ -32,6 +34,8 @@ type Card = {
   title: string;
   description: string;
   icon: string;
+  serviceSlug?: IndustryServiceSlug;
+  detailSlug?: "toyota-coaster-22-seater" | "toyota-coaster-30-seater" | "higer-51-seater-bus";
   phoneContacts?: { label: string; number: Exclude<PhoneNumber, "0574302057"> }[];
   email?: string;
 };
@@ -42,6 +46,7 @@ type Section = {
   eyebrow?: string;
 };
 type FAQ = { question: string; answer: string };
+type FAQGroup = { title: string; faqs: FAQ[] };
 type PageContent = {
   title: string;
   description: string;
@@ -53,6 +58,7 @@ type PageContent = {
   action?: "booking" | "contact";
   sections: Section[];
   faqs?: FAQ[];
+  faqGroups?: FAQGroup[];
   faqEyebrow?: string;
   faqTitle?: string;
   cta?: { title: string; description: string; label: string };
@@ -208,16 +214,16 @@ const en: Copy = {
     servicesTitle: "Sectors & Bus Rental Solutions We Serve",
     servicesIntro: "Flexible Toyota Coaster and Higer bus leasing for teams, companies, and mega-projects across KSA. Share your requirements for a custom quote.",
     services: [
-      { title: "Construction & Mega-Projects Transport", description: "Daily shuttle service for workers and engineers at major contractors and giga-projects, including NEOM, Qiddiya, and Diriyah.", icon: "hard-hat" },
-      { title: "Corporate & Staff Transportation", description: "Reliable monthly bus contracts for safe employee commutes to and from Riyadh offices and business hubs.", icon: "briefcase-business" },
-      { title: "Industrial & Factory Logistics (MODON)", description: "Multi-shift staff transport solutions for factories, warehouses, and industrial cities across Saudi Arabia.", icon: "factory" },
-      { title: "Schools, Universities & Academic Fleets", description: "Safe, punctual, and insured daily student and faculty bus transportation for educational institutions.", icon: "graduation-cap" },
-      { title: "Hospital & Healthcare Staff Shuttles", description: "24/7 shift-based bus transport for doctors, nurses, and medical support teams across healthcare facilities.", icon: "heart-pulse" },
-      { title: "Hajj, Umrah & Religious Tourism Transport", description: "Comfortable intercity group buses for pilgrims and travel agencies between Makkah, Madinah, and Riyadh.", icon: "box" },
-      { title: "Hotels, Events & Exhibitions Transport", description: "Large charter bus fleets and VIP GMC transfers for international conferences, exhibitions, and hotel guests.", icon: "hotel" },
-      { title: "Manpower & Recruitment Agency Fleets", description: "Scalable monthly bus leasing solutions tailored for HR companies and manpower supply providers.", icon: "users-round" },
-      { title: "Aviation Crew & Airport Ground Operations", description: "Punctual 24/7 shuttle transport for airline crews and ground staff at King Khalid International Airport (RUH).", icon: "plane" },
-      { title: "Oil, Gas & Energy Contractors Transport", description: "Modern safety-compliant fleet (2019–2026 models) built for energy, mining, and industrial contractors.", icon: "fuel" },
+      { title: "Construction & Mega-Projects Transport", description: "Daily shuttle service for workers and engineers at major contractors and giga-projects, including NEOM, Qiddiya, and Diriyah.", icon: "hard-hat", serviceSlug: "construction-mega-projects-transport" },
+      { title: "Corporate & Staff Transportation", description: "Reliable monthly bus contracts for safe employee commutes to and from Riyadh offices and business hubs.", icon: "briefcase-business", serviceSlug: "corporate-staff-transportation" },
+      { title: "Industrial & Factory Logistics (MODON)", description: "Multi-shift staff transport solutions for factories, warehouses, and industrial cities across Saudi Arabia.", icon: "factory", serviceSlug: "industrial-factory-transport-modon" },
+      { title: "Schools, Universities & Academic Fleets", description: "Safe, punctual, and insured daily student and faculty bus transportation for educational institutions.", icon: "graduation-cap", serviceSlug: "school-university-bus-rental" },
+      { title: "Hospital & Healthcare Staff Shuttles", description: "24/7 shift-based bus transport for doctors, nurses, and medical support teams across healthcare facilities.", icon: "heart-pulse", serviceSlug: "hospital-healthcare-staff-transport" },
+      { title: "Hajj, Umrah & Religious Tourism Transport", description: "Comfortable intercity group buses for pilgrims and travel agencies between Makkah, Madinah, and Riyadh.", icon: "box", serviceSlug: "hajj-umrah-bus-transport" },
+      { title: "Hotels, Events & Exhibitions Transport", description: "Large charter bus fleets and VIP GMC transfers for international conferences, exhibitions, and hotel guests.", icon: "hotel", serviceSlug: "events-exhibitions-vip-transport" },
+      { title: "Manpower & Recruitment Agency Fleets", description: "Scalable monthly bus leasing solutions tailored for HR companies and manpower supply providers.", icon: "users-round", serviceSlug: "manpower-agency-bus-leasing" },
+      { title: "Aviation Crew & Airport Ground Operations", description: "Punctual 24/7 shuttle transport for airline crews and ground staff at King Khalid International Airport (RUH).", icon: "plane", serviceSlug: "airport-crew-shuttle-riyadh" },
+      { title: "Oil, Gas & Energy Contractors Transport", description: "Modern safety-compliant fleet (2019–2026 models) built for energy, mining, and industrial contractors.", icon: "fuel", serviceSlug: "oil-gas-contractors-transport" },
     ],
     reasonsTitle: "Clear details make for better journeys",
     reasons: [
@@ -284,16 +290,16 @@ const en: Copy = {
           { title: "Group journeys & intercity charters", description: "Spacious 22-seat Coasters and 51-seat Higer buses with large luggage capacity for events, conferences, and intercity travel across 9 cities.", icon: "users" },
         ] },
         { eyebrow: "Sectors We Serve", title: "Specialized fleet solutions across 10 key industries", description: "From Vision 2030 mega-projects to daily industrial shifts, our 500+ modern fleet (2019–2026 models) supports every sector across Saudi Arabia.", cards: [
-          { title: "Construction & Mega-Projects", description: "Daily worker and engineer shuttles for major contractors at NEOM, Qiddiya, and Diriyah.", icon: "hard-hat" },
-          { title: "Corporate & Office Shuttles", description: "Reliable monthly bus contracts for safe employee commutes to and from Riyadh business hubs.", icon: "briefcase" },
-          { title: "Industrial & MODON Factories", description: "Multi-shift staff transport for factories, warehouses, and industrial cities across KSA.", icon: "factory" },
-          { title: "Schools & Universities", description: "Safe, punctual, and insured daily bus transportation for students, faculty, and campus staff.", icon: "graduation-cap" },
-          { title: "Hospitals & Healthcare", description: "24/7 shift-based shuttle services for doctors, nurses, and medical support teams.", icon: "heart-pulse" },
-          { title: "Hajj, Umrah & Religious Tourism", description: "Comfortable intercity group buses for pilgrims and travel agencies between Makkah, Madinah, and Riyadh.", icon: "landmark" },
-          { title: "Hotels, Events & Exhibitions", description: "Large charter bus fleets and VIP GMC transfers for international conferences and hotel guests.", icon: "hotel" },
-          { title: "Manpower & HR Agencies", description: "Scalable monthly bus leasing solutions tailored for HR companies and manpower providers.", icon: "user-check" },
-          { title: "Aviation & Ground Operations", description: "24/7 crew and ground-handling staff transport at King Khalid International Airport (RUH).", icon: "plane" },
-          { title: "Oil, Gas & Energy Contractors", description: "Safety-compliant modern fleet (2019–2026 models) engineered for energy and industrial contractors.", icon: "fuel" },
+          { title: "Construction & Mega-Projects", description: "Daily worker and engineer shuttles for major contractors at NEOM, Qiddiya, and Diriyah.", icon: "hard-hat", serviceSlug: "construction-mega-projects-transport" },
+          { title: "Corporate & Office Shuttles", description: "Reliable monthly bus contracts for safe employee commutes to and from Riyadh business hubs.", icon: "briefcase", serviceSlug: "corporate-staff-transportation" },
+          { title: "Industrial & MODON Factories", description: "Multi-shift staff transport for factories, warehouses, and industrial cities across KSA.", icon: "factory", serviceSlug: "industrial-factory-transport-modon" },
+          { title: "Schools & Universities", description: "Safe, punctual, and insured daily bus transportation for students, faculty, and campus staff.", icon: "graduation-cap", serviceSlug: "school-university-bus-rental" },
+          { title: "Hospitals & Healthcare", description: "24/7 shift-based shuttle services for doctors, nurses, and medical support teams.", icon: "heart-pulse", serviceSlug: "hospital-healthcare-staff-transport" },
+          { title: "Hajj, Umrah & Religious Tourism", description: "Comfortable intercity group buses for pilgrims and travel agencies between Makkah, Madinah, and Riyadh.", icon: "landmark", serviceSlug: "hajj-umrah-bus-transport" },
+          { title: "Hotels, Events & Exhibitions", description: "Large charter bus fleets and VIP GMC transfers for international conferences and hotel guests.", icon: "hotel", serviceSlug: "events-exhibitions-vip-transport" },
+          { title: "Manpower & HR Agencies", description: "Scalable monthly bus leasing solutions tailored for HR companies and manpower providers.", icon: "user-check", serviceSlug: "manpower-agency-bus-leasing" },
+          { title: "Aviation & Ground Operations", description: "24/7 crew and ground-handling staff transport at King Khalid International Airport (RUH).", icon: "plane", serviceSlug: "airport-crew-shuttle-riyadh" },
+          { title: "Oil, Gas & Energy Contractors", description: "Safety-compliant modern fleet (2019–2026 models) engineered for energy and industrial contractors.", icon: "fuel", serviceSlug: "oil-gas-contractors-transport" },
         ] },
         { eyebrow: "Simple Booking Process", title: "What to include in a request", description: "A few details help our Riyadh dispatch team respond with exact fleet availability and next steps.", cards: [
           { title: "Route and timing", description: "Include pickup city, drop-off destination, travel date, and preferred departure time.", icon: "map-pin" },
@@ -324,8 +330,9 @@ const en: Copy = {
       sections: [
         { eyebrow: "Vehicle Categories", title: "Choose the right fleet capacity", cards: [
           { title: "VIP & Executive GMC", description: "Luxury chauffeur-driven GMC SUVs for corporate executives, airport VIP pickups (RUH), and private small-party travel across KSA.", icon: "car-front" },
-          { title: "Toyota Coaster (22-Seater)", description: "Ideal for staff shuttles, school routes, and group tours. 22 seats, dual A/C, heater, driver & fuel included — 700 SAR/day or 15,000 SAR/month.", icon: "bus" },
-          { title: "Higer Bus (51-Seater)", description: "High-capacity coach for mega-projects (NEOM, Qiddiya), MODON factories, and Hajj/Umrah groups. 51 seats, heavy-duty A/C — 17,000 SAR/month.", icon: "bus-front" },
+          { title: "Toyota Coaster (22-Seater)", description: "Ideal for staff shuttles, school routes, and group tours. 22 seats, dual A/C, heater, driver & fuel included — 700 SAR/day or 15,000 SAR/month.", icon: "bus", detailSlug: "toyota-coaster-22-seater" },
+          { title: "Toyota Coaster (30-Seater)", description: "30 seats for company groups and staff transport. Pricing is confirmed by custom contract; driver and fuel are included, VAT excluded, no self-drive.", icon: "bus", detailSlug: "toyota-coaster-30-seater" },
+          { title: "Higer Bus (51-Seater)", description: "High-capacity coach for mega-projects, factories, and group transport. 51 seats, driver and fuel included — 17,000 SAR/month, VAT excluded.", icon: "bus-front", detailSlug: "higer-51-seater-bus" },
           { title: "Custom & Safety-Compliant Fleets", description: "Share specific luggage, mobility, or oil & gas safety compliance requirements so our Riyadh dispatch team assigns the exact vehicle.", icon: "shield-check" },
         ] },
         { eyebrow: "Transparent Fleet Terms", title: "Confirmed in writing before travel", description: "Every booking receives written confirmation of the exact vehicle model (2019–2026), seat count, luggage capacity, driver details, and clear SAR pricing (excluding VAT)." },
@@ -334,6 +341,7 @@ const en: Copy = {
       faqTitle: "Answers to common fleet questions",
       faqs: [
         { question: "How many passengers can a Toyota Coaster and Higer Bus carry?", answer: "Our Toyota Coaster comfortably seats up to 22 passengers, while our full-size Higer Bus seats up to 51 passengers. Both include a professional company driver and fuel." },
+        { question: "Is a 30-seat Toyota Coaster available?", answer: "A 30-seat Toyota Coaster can be requested for corporate groups and staff transport. Pricing is confirmed by custom contract based on route, schedule, and operating requirements." },
         { question: "How much luggage space is available in your buses?", answer: "Our 51-seater Higer buses feature large under-floor luggage compartments ideal for airport transfers and intercity travel, while 22-seater Toyota Coasters accommodate standard group luggage." },
       ],
     },
@@ -359,13 +367,13 @@ const en: Copy = {
       title: "Special Offers | Target Transport Company KSA",
       description: "View available transportation offers and service promotions from Target Transport Company.",
       eyebrow: "Special offers",
-      heading: "Transportation offers.",
-      intro: "Published offers will appear here. Availability and eligibility are confirmed with the company before booking.",
+      heading: "Monthly bus contracts and current offers.",
+      intro: "Ask about monthly bus rental and custom fleet contracts for your route. No unverified promotion is advertised; confirm availability, eligibility, VAT and contract terms with the company before booking.",
       sections: [
         {
-          eyebrow: "Current offers",
-          title: "Available promotions",
-          description: "No active promotion is currently published.",
+          eyebrow: "Monthly contracts",
+          title: "Fleet rental for business requirements",
+          description: "Monthly Higer and Toyota Coaster contracts can be quoted according to passenger capacity, route, schedule and contract duration. Contact the team to check current availability and any verified offer.",
         },
       ],
     },
@@ -376,13 +384,52 @@ const en: Copy = {
       heading: "Clear answers before you book.",
       intro: "Find straightforward information about our transport services and booking process.",
       sections: [],
-      faqs: [
-        { question: "How can I request a bus or Coaster?", answer: "Use the booking form to share your route, date, time, passenger count, and any special requirements." },
-        { question: "Is the vehicle and trip confirmed when I submit a request?", answer: "No. Fleet availability, final pricing, vehicle type, and travel terms must be confirmed by the company." },
-        { question: "What vehicle options are available?", answer: "Services include 22-seat Toyota Coasters, 51-seat Higer buses, and other vehicle options where available." },
-        { question: "Can I arrange daily or monthly transportation?", answer: "Yes. Daily, multi-day, and monthly transport requirements can be requested through the booking form." },
-        { question: "What information should I include in my request?", answer: "Include pickup and destination locations, travel date and time, passenger count, luggage, and any accessibility needs." },
-        { question: "How is the final price confirmed?", answer: "The company confirms the final price, vehicle, schedule, and booking terms after reviewing the trip details." },
+      faqGroups: [
+        {
+          title: "Fleet pricing & monthly contracts",
+          faqs: [
+            { question: "What are the listed bus rental rates?", answer: "A 22-seat Toyota Coaster is listed at SAR 700 per day or SAR 15,000 per month. A 51-seat Higer is listed at SAR 17,000 per month. The 30-seat Coaster is quoted by custom contract." },
+            { question: "Are the driver, fuel and VAT included in the price?", answer: "A company driver and fuel are included in the stated contract prices. VAT is excluded and shown separately in the final quote." },
+            { question: "Can companies request a monthly or multi-shift contract?", answer: "Yes. Share the route, operating days, shift times, passenger count and contract duration. Availability, final pricing and service terms are confirmed in the written proposal." },
+            { question: "What payment and invoicing terms are available to companies?", answer: "The invoice recipient, billing cadence and payment deadline are confirmed with each company in writing. No fixed credit or payment term is published." },
+          ],
+        },
+        {
+          title: "Fleet capacity & models",
+          faqs: [
+            { question: "What is the difference between the 22-seat Coaster, 30-seat Coaster and 51-seat Higer?", answer: "The vehicles provide 22, 30 and 51 passenger seats respectively. The right size depends on headcount, route and luggage; confirm the assigned vehicle before travel." },
+            { question: "What model years can I request?", answer: "The fleet includes 2019–2026 model-year vehicles. The model year assigned to a specific booking depends on availability and is confirmed with the quote." },
+            { question: "Is luggage space available, and how much can each bus carry?", answer: "Luggage capacity varies by vehicle configuration and passenger load. Include luggage dimensions and quantity in your request so the team can confirm a suitable vehicle." },
+            { question: "Do the buses have air conditioning?", answer: "The Coaster and Higer fleet has air conditioning. Confirm the assigned model and configuration when the vehicle is selected for your route." },
+          ],
+        },
+        {
+          title: "Corporate, MODON factories & giga-projects",
+          faqs: [
+            { question: "Can you organize multi-shift employee and factory shuttles?", answer: "Yes. Routes can be scoped around factory or office pickup zones, shift start and finish times, passenger counts and site access requirements." },
+            { question: "Can I request transport for NEOM, Qiddiya or Diriyah projects?", answer: "Project transport can be requested for NEOM, Qiddiya, Diriyah and other Saudi locations. Dispatch confirms route access, dates and fleet availability for each request." },
+            { question: "What backup vehicle response is included in a staff transport SLA?", answer: "Backup vehicle replacement arrangements and response times are agreed in the written service-level terms for each contract; they are not a universal fixed-time guarantee." },
+            { question: "Do you serve MODON factories and industrial locations?", answer: "Industrial and MODON transport can be requested in the cities served. Provide the facility, gate, shift schedule and passenger count for a route-specific proposal." },
+          ],
+        },
+        {
+          title: "Hajj, Umrah, airports & VIP events",
+          faqs: [
+            { question: "Can you arrange group transport between Makkah and Madinah?", answer: "Group transport on Makkah–Madinah and related pilgrim routes can be requested. Share dates, passenger numbers, pickup points and itinerary so the team can confirm arrangements." },
+            { question: "Can you provide airport transfers for RUH, JED and DMM crews?", answer: "Airport and crew transfers at Riyadh (RUH), Jeddah (JED) and Dammam (DMM) can be requested. Provide flight times, terminal, route and group size for confirmation." },
+            { question: "Are VIP GMC vehicles or vans available for events?", answer: "VIP GMC vehicles and vans may be requested alongside bus and Coaster transport. Vehicle type and availability are confirmed for the event dates." },
+            { question: "What information is needed for an Umrah or airport group booking?", answer: "Send the itinerary, pickup and drop-off points, dates, flight or hotel details, passenger count and luggage needs. The company confirms the vehicle and schedule before the trip." },
+          ],
+        },
+        {
+          title: "Safety, insurance & TGA compliance",
+          faqs: [
+            { question: "Are drivers licensed and are passengers insured?", answer: "The service is arranged with licensed drivers and comprehensive passenger insurance. Ask for the applicable policy details and coverage documents for your contract." },
+            { question: "Does the fleet use GPS tracking and 24/7 dispatch?", answer: "GPS fleet tracking and 24/7 dispatch support are part of the stated operations. The operating plan and contact process are confirmed for each service." },
+            { question: "How do you handle TGA and site-specific HSE requirements?", answer: "Operations are arranged in line with applicable TGA requirements. Share any client or site HSE procedures before contracting so they can be reviewed and reflected in the service plan." },
+            { question: "Can I rent a bus for self-drive?", answer: "No. Vehicles are supplied with a company driver; self-drive rental is not offered." },
+          ],
+        },
       ],
     },
     terms: {
@@ -450,13 +497,14 @@ const en: Copy = {
             description: "",
             icon: "phone",
             phoneContacts: [
-              { label: "CEO / Management", number: "0540328480" },
-              { label: "Operations & Support", number: "0564927110" },
-              { label: "Bookings, Rates & Client Deals", number: "0504828229" },
+              ...businessNap.contacts.map((contact) => ({
+                label: contact.label.en,
+                number: contact.number,
+              })),
             ],
           },
-          { title: "Email", description: "", email: "targettransportcompanyksa@gmail.com", icon: "mail" },
-          { title: "Office location", description: "Target Transport Company, Office No. 74, Al-Jaffal Commercial Center, King Fahad Branch Rd, Utaiqah, Riyadh, Saudi Arabia", icon: "map-pin" },
+          { title: "Email", description: "", email: businessNap.email, icon: "mail" },
+          { title: "Office location", description: `${businessNap.name}, ${businessNap.address}`, icon: "map-pin" },
         ] },
       ],
       cta: {
@@ -539,16 +587,16 @@ const ar: Copy = {
     servicesTitle: "القطاعات وحلول تأجير الحافلات التي نخدمها",
     servicesIntro: "حلول تأجير مرنة لحافلات هايجر وتويوتا كوستر للفرق والشركات والمشاريع الكبرى في المملكة. شارك متطلباتك واطلب عرض سعر.",
     services: [
-      { title: "النقل لمشاريع الإنشاءات والمشاريع الكبرى", description: "نقل يومي للعاملين والمهندسين لدى المقاولين والمشاريع الكبرى، بما فيها نيوم والقدية والدرعية.", icon: "hard-hat" },
-      { title: "تنقلات الشركات والموظفين بالرياض", description: "عقود شهرية موثوقة لنقل الموظفين بأمان من وإلى المكاتب ومراكز الأعمال.", icon: "briefcase-business" },
-      { title: "الخدمات اللوجستية الصناعية والمصانع (مدن)", description: "نقل متعدد الورديات للعاملين في المصانع والمستودعات والمدن الصناعية.", icon: "factory" },
-      { title: "المدارس والجامعات والمؤسسات الأكاديمية", description: "نقل يومي آمن ومنتظم ومؤمّن للطلاب وأعضاء هيئة التدريس والعاملين.", icon: "graduation-cap" },
-      { title: "نقل العاملين في المستشفيات والرعاية الصحية", description: "خدمات نقل على مدار الساعة وفق الورديات للأطباء والممرضين وفرق الدعم.", icon: "heart-pulse" },
-      { title: "الحج والعمرة والسياحة الدينية", description: "حافلات مريحة للمجموعات ورحلات بين المدن للمعتمرين ووكالات السياحة بين مكة والمدينة والرياض.", icon: "box" },
-      { title: "الفنادق والفعاليات والمعارض", description: "توفير أساطيل كبيرة وتنقلات لكبار الشخصيات بسيارات GMC للمؤتمرات والفعاليات ونزلاء الفنادق.", icon: "hotel" },
-      { title: "وكالات التوظيف والقوى العاملة", description: "حلول تأجير أساطيل كبيرة لشركات الموارد البشرية ومقدمي خدمات القوى العاملة.", icon: "users-round" },
-      { title: "نقل أطقم الطيران والعمليات الأرضية بالمطار", description: "نقل موثوق على مدار الساعة لأطقم الطيران والعاملين بالمناولة الأرضية في مطار الملك خالد الدولي (RUH).", icon: "plane" },
-      { title: "مقاولو النفط والغاز والطاقة", description: "خيارات أسطول حديث (موديلات 2019–2026) ومتوافق مع متطلبات السلامة لمقاولي الطاقة والصناعة.", icon: "fuel" },
+      { title: "النقل لمشاريع الإنشاءات والمشاريع الكبرى", description: "نقل يومي للعاملين والمهندسين لدى المقاولين والمشاريع الكبرى، بما فيها نيوم والقدية والدرعية.", icon: "hard-hat", serviceSlug: "construction-mega-projects-transport" },
+      { title: "تنقلات الشركات والموظفين بالرياض", description: "عقود شهرية موثوقة لنقل الموظفين بأمان من وإلى المكاتب ومراكز الأعمال.", icon: "briefcase-business", serviceSlug: "corporate-staff-transportation" },
+      { title: "الخدمات اللوجستية الصناعية والمصانع (مدن)", description: "نقل متعدد الورديات للعاملين في المصانع والمستودعات والمدن الصناعية.", icon: "factory", serviceSlug: "industrial-factory-transport-modon" },
+      { title: "المدارس والجامعات والمؤسسات الأكاديمية", description: "نقل يومي آمن ومنتظم ومؤمّن للطلاب وأعضاء هيئة التدريس والعاملين.", icon: "graduation-cap", serviceSlug: "school-university-bus-rental" },
+      { title: "نقل العاملين في المستشفيات والرعاية الصحية", description: "خدمات نقل على مدار الساعة وفق الورديات للأطباء والممرضين وفرق الدعم.", icon: "heart-pulse", serviceSlug: "hospital-healthcare-staff-transport" },
+      { title: "الحج والعمرة والسياحة الدينية", description: "حافلات مريحة للمجموعات ورحلات بين المدن للمعتمرين ووكالات السياحة بين مكة والمدينة والرياض.", icon: "box", serviceSlug: "hajj-umrah-bus-transport" },
+      { title: "الفنادق والفعاليات والمعارض", description: "توفير أساطيل كبيرة وتنقلات لكبار الشخصيات بسيارات GMC للمؤتمرات والفعاليات ونزلاء الفنادق.", icon: "hotel", serviceSlug: "events-exhibitions-vip-transport" },
+      { title: "وكالات التوظيف والقوى العاملة", description: "حلول تأجير أساطيل كبيرة لشركات الموارد البشرية ومقدمي خدمات القوى العاملة.", icon: "users-round", serviceSlug: "manpower-agency-bus-leasing" },
+      { title: "نقل أطقم الطيران والعمليات الأرضية بالمطار", description: "نقل موثوق على مدار الساعة لأطقم الطيران والعاملين بالمناولة الأرضية في مطار الملك خالد الدولي (RUH).", icon: "plane", serviceSlug: "airport-crew-shuttle-riyadh" },
+      { title: "مقاولو النفط والغاز والطاقة", description: "خيارات أسطول حديث (موديلات 2019–2026) ومتوافق مع متطلبات السلامة لمقاولي الطاقة والصناعة.", icon: "fuel", serviceSlug: "oil-gas-contractors-transport" },
     ],
     reasonsTitle: "التفاصيل الواضحة تساعد على رحلة أفضل",
     reasons: [
@@ -615,16 +663,16 @@ const ar: Copy = {
           { title: "رحلات المجموعات والسفر بين المدن", description: "حافلات تويوتا كوستر وهايجر مريحة مع مساحة أمتعة واسعة للفعاليات والمؤتمرات والسفر بين 9 مدن سعودية.", icon: "users" },
         ] },
         { eyebrow: "القطاعات التي نخدمها", title: "حلول أساطيل متخصصة تغطي 10 قطاعات حيوية", description: "من مشاريع رؤية 2030 الكبرى إلى الورديات الصناعية اليومية، يخدم أسطولنا الحديث (+500 مركبة موديلات 2019–2026) كافة القطاعات.", cards: [
-          { title: "مشاريع الإنشاءات والمشاريع الكبرى", description: "نقل يومي للعاملين والمهندسين لدى المقاولين في نيوم والقدية والدرعية.", icon: "hard-hat" },
-          { title: "تنقلات الشركات والمكاتب", description: "عقود شهرية موثوقة لنقل الموظفين بأمان من وإلى مراكز الأعمال في الرياض.", icon: "briefcase" },
-          { title: "الخدمات اللوجستية والمصانع (مدن)", description: "نقل متعدد الورديات للعاملين في المصانع والمستودعات والمدن الصناعية.", icon: "factory" },
-          { title: "المدارس والجامعات", description: "نقل يومي آمن ومنتظم ومؤمّن للطلاب وأعضاء هيئة التدريس والعاملين.", icon: "graduation-cap" },
-          { title: "المستشفيات والرعاية الصحية", description: "خدمات نقل على مدار الساعة وفق الورديات للأطباء والممرضين وفرق الدعم.", icon: "heart-pulse" },
-          { title: "الحج والعمرة والسياحة الدينية", description: "حافلات مريحة للمجموعات ورحلات بين المدن للمعتمرين ووكالات السياحة بين مكة والمدينة والرياض.", icon: "landmark" },
-          { title: "الفنادق والفعاليات والمعارض", description: "توفير أساطيل حافلات كبيرة وتنقلات لكبار الشخصيات بسيارات GMC للمؤتمرات والفنادق.", icon: "hotel" },
-          { title: "وكالات التوظيف والقوى العاملة", description: "حلول تأجير أساطيل كبيرة لشركات الموارد البشرية ومقدمي خدمات القوى العاملة.", icon: "user-check" },
-          { title: "أطقم الطيران والعمليات الأرضية", description: "نقل موثوق على مدار الساعة لأطقم الطيران والمناولة الأرضية في مطار الملك خالد الدولي (RUH).", icon: "plane" },
-          { title: "مقاولو النفط والغاز والطاقة", description: "أسطول حديث (موديلات 2019–2026) ومتوافق مع معايير السلامة لمقاولي الطاقة والصناعة.", icon: "fuel" },
+          { title: "مشاريع الإنشاءات والمشاريع الكبرى", description: "نقل يومي للعاملين والمهندسين لدى المقاولين في نيوم والقدية والدرعية.", icon: "hard-hat", serviceSlug: "construction-mega-projects-transport" },
+          { title: "تنقلات الشركات والمكاتب", description: "عقود شهرية موثوقة لنقل الموظفين بأمان من وإلى مراكز الأعمال في الرياض.", icon: "briefcase", serviceSlug: "corporate-staff-transportation" },
+          { title: "الخدمات اللوجستية والمصانع (مدن)", description: "نقل متعدد الورديات للعاملين في المصانع والمستودعات والمدن الصناعية.", icon: "factory", serviceSlug: "industrial-factory-transport-modon" },
+          { title: "المدارس والجامعات", description: "نقل يومي آمن ومنتظم ومؤمّن للطلاب وأعضاء هيئة التدريس والعاملين.", icon: "graduation-cap", serviceSlug: "school-university-bus-rental" },
+          { title: "المستشفيات والرعاية الصحية", description: "خدمات نقل على مدار الساعة وفق الورديات للأطباء والممرضين وفرق الدعم.", icon: "heart-pulse", serviceSlug: "hospital-healthcare-staff-transport" },
+          { title: "الحج والعمرة والسياحة الدينية", description: "حافلات مريحة للمجموعات ورحلات بين المدن للمعتمرين ووكالات السياحة بين مكة والمدينة والرياض.", icon: "landmark", serviceSlug: "hajj-umrah-bus-transport" },
+          { title: "الفنادق والفعاليات والمعارض", description: "توفير أساطيل حافلات كبيرة وتنقلات لكبار الشخصيات بسيارات GMC للمؤتمرات والفنادق.", icon: "hotel", serviceSlug: "events-exhibitions-vip-transport" },
+          { title: "وكالات التوظيف والقوى العاملة", description: "حلول تأجير أساطيل كبيرة لشركات الموارد البشرية ومقدمي خدمات القوى العاملة.", icon: "user-check", serviceSlug: "manpower-agency-bus-leasing" },
+          { title: "أطقم الطيران والعمليات الأرضية", description: "نقل موثوق على مدار الساعة لأطقم الطيران والمناولة الأرضية في مطار الملك خالد الدولي (RUH).", icon: "plane", serviceSlug: "airport-crew-shuttle-riyadh" },
+          { title: "مقاولو النفط والغاز والطاقة", description: "أسطول حديث (موديلات 2019–2026) ومتوافق مع معايير السلامة لمقاولي الطاقة والصناعة.", icon: "fuel", serviceSlug: "oil-gas-contractors-transport" },
         ] },
         { eyebrow: "خطوات الحجز السريعة", title: "ما المعلومات التي تضاف للطلب؟", description: "مشاركة بعض التفاصيل تساعد فريق التشغيل بالرياض على الرد بتوفر المركبات والخطوات التالية بسرعة.", cards: [
           { title: "المسار والوقت", description: "أضف مدينة الانطلاق والوجهة والتاريخ والوقت المفضل للرحلة.", icon: "map-pin" },
@@ -655,8 +703,9 @@ const ar: Copy = {
       sections: [
         { eyebrow: "فئات المركبات", title: "اختر سعة الأسطول المناسبة", cards: [
           { title: "سيارات GMC الفاخرة وكبار الشخصيات", description: "سيارات GMC حديثة مع سائق محترف لكبار التنفيذيين واستقبال مطار الملك خالد (RUH) والتنقلات الخاصة في المملكة.", icon: "car-front" },
-          { title: "تويوتا كوستر (22 راكب)", description: "مثالية لنقل الموظفين والمدارس والرحلات الجماعية. 22 مقعداً، تكييف مزدوج، شاملة السائق والوقود — 700 ريال يومياً أو 15,000 ريال شهرياً.", icon: "bus" },
-          { title: "حافلة هايجر (51 راكب)", description: "حافلة كبيرة للمشاريع الكبرى (نيوم، القدية) ومصانع مدن ورحلات العمرة. 51 مقعداً وتكييف مركزي — 17,000 ريال شهرياً.", icon: "bus-front" },
+          { title: "تويوتا كوستر (22 راكب)", description: "مثالية لنقل الموظفين والمدارس والرحلات الجماعية. 22 مقعداً، تكييف مزدوج، شاملة السائق والوقود — 700 ريال يومياً أو 15,000 ريال شهرياً.", icon: "bus", detailSlug: "toyota-coaster-22-seater" },
+          { title: "تويوتا كوستر (30 راكب)", description: "30 مقعداً لمجموعات الشركات ونقل الموظفين. يحدد السعر بعقد مخصص، مع السائق والوقود؛ الضريبة غير مشمولة والقيادة الذاتية غير متاحة.", icon: "bus", detailSlug: "toyota-coaster-30-seater" },
+          { title: "حافلة هايجر (51 راكب)", description: "حافلة كبيرة للمشاريع والمصانع ونقل المجموعات. 51 مقعداً مع السائق والوقود — 17,000 ريال شهرياً، والضريبة غير مشمولة.", icon: "bus-front", detailSlug: "higer-51-seater-bus" },
           { title: "أساطيل مخصصة ومتوافقة مع السلامة", description: "شارك متطلبات الأمتعة أو إمكانية الوصول أو معايير سلامة النفط والغاز ليقوم فريقنا في الرياض بتخصيص المركبة المناسبة.", icon: "shield-check" },
         ] },
         { eyebrow: "شروط تأجير واضحة", title: "تأكيد كتابي كامل قبل السفر", description: "يحصل كل حجز على تأكيد كتابي بموديل المركبة (2019–2026)، وعدد المقاعد، وسعة الأمتعة، وبيانات السائق، والسعر الواضح بالريال (غير شامل الضريبة)." },
@@ -690,13 +739,13 @@ const ar: Copy = {
       title: "العروض الخاصة | شركة تارغت ترانسبورت",
       description: "اطلع على عروض النقل والعروض الترويجية المتاحة من شركة تارغت ترانسبورت.",
       eyebrow: "العروض الخاصة",
-      heading: "عروض النقل.",
-      intro: "ستظهر العروض المنشورة هنا، ويُؤكد توفرها وشروطها مع الشركة قبل الحجز.",
+      heading: "عقود الحافلات الشهرية والعروض الحالية.",
+      intro: "استفسر عن باص للايجار الشهري وعقود الأساطيل المخصصة لمسارك. لا ننشر خصومات غير مؤكدة؛ تحقق من التوفر والأهلية والضريبة وشروط العقد مع الشركة قبل الحجز.",
       sections: [
         {
-          eyebrow: "العروض الحالية",
-          title: "العروض المتاحة",
-          description: "لا يوجد عرض نشط منشور حالياً.",
+          eyebrow: "العقود الشهرية",
+          title: "تأجير الأسطول لمتطلبات الشركات",
+          description: "يمكن طلب عرض لعقود حافلات هايجر وتويوتا كوستر الشهرية وفق السعة والمسار والجدول ومدة العقد. تواصل مع الفريق للتحقق من التوفر وأي عرض مؤكد.",
         },
       ],
     },
@@ -707,13 +756,52 @@ const ar: Copy = {
       heading: "إجابات واضحة قبل الحجز.",
       intro: "معلومات مبسطة وواضحة عن خدمات النقل وطريقة الحجز.",
       sections: [],
-      faqs: [
-        { question: "كيف أطلب حافلة أو كوستر؟", answer: "استخدم نموذج الحجز وأرسل المسار والتاريخ والوقت وعدد الركاب وأي متطلبات خاصة." },
-        { question: "هل يتأكد الحجز عند إرسال الطلب؟", answer: "لا. يجب أن تؤكد الشركة توفر الأسطول والسعر النهائي ونوع المركبة وشروط السفر." },
-        { question: "ما أنواع المركبات المتاحة؟", answer: "تشمل الخدمات حافلات تويوتا كوستر بسعة 22 راكباً وحافلات هايجر بسعة 51 راكباً ومركبات أخرى عند توفرها." },
-        { question: "هل يمكن تنظيم نقل يومي أو شهري؟", answer: "نعم، يمكن طلب النقل اليومي أو متعدد الأيام أو الشهري من خلال نموذج الحجز." },
-        { question: "ما المعلومات المطلوبة في طلب الحجز؟", answer: "أرسل مواقع الانطلاق والوجهة وتاريخ السفر والوقت وعدد الركاب وحجم الأمتعة وأي احتياجات خاصة." },
-        { question: "كيف يتم تأكيد السعر النهائي؟", answer: "تؤكد الشركة السعر النهائي والمركبة والجدول وشروط الحجز بعد مراجعة تفاصيل الرحلة." },
+      faqGroups: [
+        {
+          title: "أسعار الأسطول والعقود الشهرية",
+          faqs: [
+            { question: "ما أسعار تأجير الحافلات المعلنة؟", answer: "سعر كوستر تويوتا 22 راكباً هو 700 ريال يومياً أو 15,000 ريال شهرياً. وسعر هايجر 51 راكباً 17,000 ريال شهرياً. يُحدد سعر كوستر 30 راكباً بعقد مخصص." },
+            { question: "هل يشمل السعر السائق والوقود وضريبة القيمة المضافة؟", answer: "يشمل السعر سائقاً من الشركة والوقود، ولا يشمل ضريبة القيمة المضافة؛ وتظهر الضريبة منفصلة في عرض السعر النهائي." },
+            { question: "هل يمكن للشركات طلب عقد شهري أو نقل متعدد الورديات؟", answer: "نعم. أرسل المسار وأيام التشغيل ومواعيد الورديات وعدد الركاب ومدة العقد. يتم تأكيد التوفر والسعر النهائي وشروط الخدمة في العرض المكتوب." },
+            { question: "ما شروط الدفع والفوترة المتاحة للشركات؟", answer: "يتم تأكيد اسم جهة الفوترة ودورية الفواتير وموعد السداد كتابةً مع كل شركة. لا توجد شروط ائتمانية أو آجال دفع ثابتة منشورة." },
+          ],
+        },
+        {
+          title: "سعة الأسطول والموديلات",
+          faqs: [
+            { question: "ما الفرق بين كوستر 22 راكباً و30 راكباً وهايجر 51 راكباً؟", answer: "توفر المركبات سعات 22 و30 و51 مقعداً على التوالي. يعتمد الاختيار على عدد الركاب والمسار والأمتعة؛ ويجب تأكيد المركبة المخصصة قبل الرحلة." },
+            { question: "ما سنوات الموديلات التي يمكن طلبها؟", answer: "يشمل الأسطول مركبات بموديلات 2019–2026. يعتمد الموديل المخصص للحجز على التوفر ويتم تأكيده مع عرض السعر." },
+            { question: "هل تتوفر مساحة للأمتعة وما سعتها؟", answer: "تختلف مساحة الأمتعة بحسب تجهيز المركبة وعدد الركاب. أرسل أبعاد الأمتعة وكميتها ليؤكد الفريق المركبة المناسبة." },
+            { question: "هل الحافلات مكيفة؟", answer: "تضم أساطيل كوستر وهايجر مكيفات هواء. يرجى تأكيد الموديل والتجهيز المخصصين عند اختيار المركبة للمسار." },
+          ],
+        },
+        {
+          title: "الشركات ومصانع مدن ومشاريع المدن الكبرى",
+          faqs: [
+            { question: "هل تنظمون نقل الموظفين والمصانع لعدة ورديات؟", answer: "نعم. يمكن إعداد المسارات وفق نقاط التجمع ومواعيد بدء وانتهاء الورديات وأعداد الركاب ومتطلبات دخول الموقع." },
+            { question: "هل يمكن طلب النقل لمشاريع نيوم والقدية والدرعية؟", answer: "يمكن طلب نقل المشاريع إلى نيوم والقدية والدرعية وغيرها من مناطق السعودية. يؤكد فريق الإرسال دخول المسار والتواريخ وتوفر الأسطول لكل طلب." },
+            { question: "ما ترتيبات المركبة الاحتياطية في اتفاقية مستوى الخدمة؟", answer: "يتم الاتفاق كتابةً على ترتيبات استبدال المركبة الاحتياطية وأوقات الاستجابة ضمن شروط مستوى الخدمة لكل عقد؛ ولا يوجد زمن موحد مضمون لجميع العقود." },
+            { question: "هل تخدمون مصانع مدن والمواقع الصناعية؟", answer: "يمكن طلب نقل المواقع الصناعية ومدن في المدن التي نخدمها. أرسل المنشأة والبوابة وجدول الورديات وعدد الركاب لإعداد عرض حسب المسار." },
+          ],
+        },
+        {
+          title: "الحج والعمرة والمطارات والفعاليات",
+          faqs: [
+            { question: "هل يمكن ترتيب نقل المجموعات بين مكة والمدينة؟", answer: "يمكن طلب نقل المجموعات على مسارات مكة–المدينة ومسارات الزوار. أرسل التواريخ وعدد الركاب ونقاط الانطلاق والبرنامج لتأكيد الترتيبات." },
+            { question: "هل توفرون نقل طواقم المطارات RUH وJED وDMM؟", answer: "يمكن طلب نقل المطار والطواقم في الرياض (RUH) وجدة (JED) والدمام (DMM). أرسل مواعيد الرحلات والصالة والمسار وحجم المجموعة للتأكيد." },
+            { question: "هل تتوفر سيارات GMC أو فان لكبار الشخصيات والفعاليات؟", answer: "يمكن طلب مركبات GMC وفانات لكبار الشخصيات إلى جانب الحافلات والكوستر. يتم تأكيد نوع المركبة والتوفر حسب موعد الفعالية." },
+            { question: "ما البيانات المطلوبة لحجز مجموعة عمرة أو نقل مطار؟", answer: "أرسل البرنامج ونقاط الانطلاق والوصول والتواريخ وبيانات الرحلة أو الفندق وعدد الركاب واحتياجات الأمتعة. تؤكد الشركة المركبة والجدول قبل الرحلة." },
+          ],
+        },
+        {
+          title: "السلامة والتأمين والامتثال لمتطلبات هيئة النقل",
+          faqs: [
+            { question: "هل السائقون مرخصون وهل الركاب مشمولون بالتأمين؟", answer: "يتم ترتيب الخدمة بسائقين مرخصين وتأمين شامل للركاب. اطلب تفاصيل الوثيقة والتغطية المنطبقة على عقدك." },
+            { question: "هل تستخدمون تتبع GPS وإرسالاً على مدار الساعة؟", answer: "يشمل التشغيل المعلن تتبع الأسطول عبر GPS ودعم الإرسال على مدار الساعة. يتم تأكيد خطة التشغيل وآلية التواصل لكل خدمة." },
+            { question: "كيف تراعون متطلبات هيئة النقل والصحة والسلامة بالموقع؟", answer: "يتم ترتيب العمليات بما يتوافق مع متطلبات هيئة النقل المطبقة. أرسل إجراءات الصحة والسلامة الخاصة بالعميل أو الموقع قبل التعاقد لمراجعتها وإدراجها في خطة الخدمة." },
+            { question: "هل يمكن استئجار الحافلة للقيادة الذاتية؟", answer: "لا. يتم توفير المركبات مع سائق من الشركة، ولا تتوفر خدمة القيادة الذاتية." },
+          ],
+        },
       ],
     },
     terms: {
@@ -781,13 +869,14 @@ const ar: Copy = {
             description: "",
             icon: "phone",
             phoneContacts: [
-              { label: "الرئيس التنفيذي / الإدارة", number: "0540328480" },
-              { label: "العمليات والدعم", number: "0564927110" },
-              { label: "الحجوزات والأسعار واتفاقيات العملاء", number: "0504828229" },
+              ...businessNap.contacts.map((contact) => ({
+                label: contact.label.ar,
+                number: contact.number,
+              })),
             ],
           },
-          { title: "البريد الإلكتروني", description: "", email: "targettransportcompanyksa@gmail.com", icon: "mail" },
-          { title: "موقع المكتب", description: "شركة تارغت ترانسبورت، مكتب رقم ٧٤، مركز الجفال التجاري، طريق الملك فهد الفرعي، حي عتيقة، الرياض، المملكة العربية السعودية", icon: "map-pin" },
+          { title: "البريد الإلكتروني", description: "", email: businessNap.email, icon: "mail" },
+          { title: "موقع المكتب", description: `${businessNap.name}, ${businessNap.address}`, icon: "map-pin" },
         ] },
       ],
       cta: {
@@ -801,4 +890,11 @@ const ar: Copy = {
 
 export function getCopy(locale: Locale): Copy {
   return locale === "ar" ? ar : en;
+}
+
+export function getPageFaqs(locale: Locale, pageKey: PageKey): FAQ[] {
+  const page = getCopy(locale).pages[pageKey];
+  return page.faqGroups
+    ? page.faqGroups.flatMap((group) => group.faqs)
+    : page.faqs ?? [];
 }

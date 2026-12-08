@@ -110,11 +110,13 @@ export function IconCard({
   description,
   icon,
   link,
+  detailsLink,
 }: {
   title: string;
   description: string;
   icon: string;
   link?: { href: string; label: string };
+  detailsLink?: { href: string; label: string };
 }) {
   const Icon = icons[icon] ?? ArrowUpRight;
   return (
@@ -123,6 +125,7 @@ export function IconCard({
       <h3>{title}</h3>
       <p>{description}</p>
       {link && <Link className="text-link" href={link.href}>{link.label}<ArrowUpRight size={15} aria-hidden="true" /></Link>}
+      {detailsLink && <Link className="text-link" href={detailsLink.href}>{detailsLink.label}<ArrowUpRight size={15} aria-hidden="true" /></Link>}
     </article>
   );
 }

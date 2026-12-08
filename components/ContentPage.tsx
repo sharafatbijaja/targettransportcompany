@@ -1,12 +1,17 @@
 import { ArrowUpRight, ChevronDown, Handshake, Mail, Phone } from "lucide-react";
 import Image from "next/image";
+import { FleetComparisonTable } from "@/components/FleetComparisonTable";
 import { IconCard } from "@/components/IconCard";
 import { InquiryForm } from "@/components/InquiryForm";
 import { PageIntro } from "@/components/PageIntro";
+import { QuickAnswer } from "@/components/QuickAnswer";
+import { OperationalTrustStrip } from "@/components/OperationalTrustStrip";
+import { SectorVehicleTable } from "@/components/SectorVehicleTable";
 import { SocialIcons } from "@/components/SocialIcons";
 import { TrackedNumberLink } from "@/components/TrackedNumberLink";
 import Link from "next/link";
 import { getCopy, type Locale, type PageKey } from "@/lib/content";
+import { getQuickAnswer } from "@/lib/seo";
 import {
   getNumberTrackValue,
   type Department,
@@ -19,6 +24,123 @@ const phoneDepartments: Record<Exclude<PhoneNumber, "0574302057">, Department> =
   "0504828229": "Bookings",
 };
 
+const pageImages: Record<
+  PageKey,
+  { src: string; caption: Record<Locale, string>; alt: Record<Locale, string>; unoptimized?: boolean }[]
+> = {
+  about: [
+    {
+      src: "/images/target-transport-company-img.jpeg",
+      caption: { en: "Modern company transport fleet", ar: "أسطول حديث لنقل الشركات" },
+      alt: { en: "Target Transport Company bus and Coaster fleet in Riyadh", ar: "أسطول حافلات وكوستر شركة تارجت ترانسبورت في الرياض" },
+    },
+    {
+      src: "/images/target-transport-company-office.webp",
+      caption: { en: "Riyadh office", ar: "مكتب الشركة في الرياض" },
+      alt: { en: "Target Transport Company office in Riyadh", ar: "مكتب شركة تارجت ترانسبورت في الرياض" },
+    },
+  ],
+  services: [
+    {
+      src: "/images/saudi-routes-hero.svg",
+      caption: { en: "Transport routes across Saudi Arabia", ar: "مسارات النقل في السعودية" },
+      alt: { en: "Corporate bus rental and transport routes across Saudi Arabia", ar: "تأجير حافلات الشركات ومسارات النقل في السعودية" },
+      unoptimized: true,
+    },
+    {
+      src: "/images/higer-bus-51seats.webp",
+      caption: { en: "High-capacity company transport", ar: "نقل الشركات بالحافلات الكبيرة" },
+      alt: { en: "51-seat Higer bus for company staff transport in Riyadh", ar: "حافلة هايجر 51 راكباً لنقل موظفي الشركات في الرياض" },
+    },
+  ],
+  fleet: [
+    {
+      src: "/images/higer-bus-51seats.webp",
+      caption: { en: "Higer 51-seater bus", ar: "حافلة هايجر 51 راكباً" },
+      alt: { en: "51-seat Higer bus available for monthly rental with driver", ar: "حافلة هايجر 51 راكباً متاحة للإيجار الشهري مع سائق" },
+    },
+    {
+      src: "/images/toyota-coaster-2026.webp",
+      caption: { en: "Toyota Coaster fleet", ar: "أسطول تويوتا كوستر" },
+      alt: { en: "Toyota Coaster bus rental in Riyadh for corporate transport", ar: "تأجير باص تويوتا كوستر في الرياض لنقل الشركات" },
+    },
+  ],
+  booking: [
+    {
+      src: "/images/toyota-coaster-2026.webp",
+      caption: { en: "Toyota Coaster booking", ar: "حجز تويوتا كوستر" },
+      alt: { en: "Toyota Coaster with driver for a bus rental booking in Riyadh", ar: "تويوتا كوستر مع سائق لطلب تأجير باص في الرياض" },
+    },
+    {
+      src: "/images/saudi-routes-hero.svg",
+      caption: { en: "Route-based transport planning", ar: "تخطيط النقل حسب المسار" },
+      alt: { en: "Saudi Arabia routes for company bus booking requests", ar: "مسارات السعودية لطلبات حجز حافلات الشركات" },
+      unoptimized: true,
+    },
+  ],
+  "special-offers": [
+    {
+      src: "/images/higer-bus-51seats.webp",
+      caption: { en: "Monthly Higer bus contracts", ar: "عقود حافلات هايجر الشهرية" },
+      alt: { en: "Higer bus for monthly corporate rental in Saudi Arabia", ar: "حافلة هايجر للإيجار الشهري للشركات في السعودية" },
+    },
+    {
+      src: "/images/toyota-coaster-2026.webp",
+      caption: { en: "Coaster contract options", ar: "خيارات عقود كوستر" },
+      alt: { en: "Toyota Coaster for monthly company transport contracts", ar: "تويوتا كوستر لعقود نقل الشركات الشهرية" },
+    },
+  ],
+  partners: [
+    {
+      src: "/images/target-transport-company-img.jpeg",
+      caption: { en: "Corporate fleet partner", ar: "شريك أساطيل الشركات" },
+      alt: { en: "Target Transport fleet for corporate transport partnerships", ar: "أسطول تارجت ترانسبورت لشراكات نقل الشركات" },
+    },
+    {
+      src: "/images/higer-bus-51seats.webp",
+      caption: { en: "Staff transport capacity", ar: "سعة نقل الموظفين" },
+      alt: { en: "Higer bus supporting employee transport contracts in Riyadh", ar: "حافلة هايجر لعقود نقل الموظفين في الرياض" },
+    },
+  ],
+  faqs: [
+    {
+      src: "/images/toyota-coaster-2026.webp",
+      caption: { en: "Toyota Coaster rental details", ar: "تفاصيل تأجير تويوتا كوستر" },
+      alt: { en: "Toyota Coaster bus rental and pricing information for Riyadh", ar: "معلومات تأجير وأسعار باص تويوتا كوستر في الرياض" },
+    },
+    {
+      src: "/images/higer-bus-51seats.webp",
+      caption: { en: "Higer bus rental details", ar: "تفاصيل تأجير حافلة هايجر" },
+      alt: { en: "51-seat Higer bus rental specifications and monthly pricing", ar: "مواصفات وأسعار تأجير حافلة هايجر 51 راكباً شهرياً" },
+    },
+  ],
+  contact: [
+    {
+      src: "/images/target-transport-company-office.webp",
+      caption: { en: "Riyadh company office", ar: "مكتب الشركة في الرياض" },
+      alt: { en: "Target Transport Company office at Al-Jaffal Commercial Center in Riyadh", ar: "مكتب شركة تارجت ترانسبورت في مركز الجفال التجاري بالرياض" },
+    },
+    {
+      src: "/images/saudi-routes-hero.svg",
+      caption: { en: "Bus rental service area", ar: "نطاق خدمات تأجير الحافلات" },
+      alt: { en: "Bus rental and corporate transport routes in Saudi Arabia", ar: "مسارات تأجير الحافلات ونقل الشركات في السعودية" },
+      unoptimized: true,
+    },
+  ],
+  terms: [
+    {
+      src: "/images/toyota-coaster-2026.webp",
+      caption: { en: "Vehicle booking terms", ar: "شروط حجز المركبات" },
+      alt: { en: "Toyota Coaster rental terms for company transport bookings", ar: "شروط تأجير تويوتا كوستر لحجوزات نقل الشركات" },
+    },
+    {
+      src: "/images/target-transport-company-office.webp",
+      caption: { en: "Transport service provider", ar: "مزود خدمات النقل" },
+      alt: { en: "Target Transport Company office for bus rental enquiries", ar: "مكتب شركة تارجت ترانسبورت لاستفسارات تأجير الحافلات" },
+    },
+  ],
+};
+
 export function ContentPage({
   locale,
   pageKey,
@@ -28,6 +150,10 @@ export function ContentPage({
 }) {
   const copy = getCopy(locale);
   const page = copy.pages[pageKey];
+  const quickAnswer = getQuickAnswer(locale, pageKey);
+  const faqGroups = page.faqGroups ?? (page.faqs
+    ? [{ title: "", faqs: page.faqs }]
+    : []);
 
   return (
     <main className={pageKey === "booking" ? "booking-page" : pageKey === "contact" ? "contact-page" : undefined}>
@@ -38,6 +164,53 @@ export function ContentPage({
         heading={page.heading}
         intro={pageKey === "booking" ? "" : page.intro}
       />
+      {quickAnswer && <QuickAnswer locale={locale} answer={quickAnswer} />}
+      <section className="content-section page-image-section">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <span className="section-eyebrow">{page.eyebrow}</span>
+              <h2>{locale === "ar" ? "خدمات النقل والأسطول" : "Transport and fleet services"}</h2>
+            </div>
+          </div>
+          <div className="vehicle-pricing-grid">
+            {pageImages[pageKey].map((image) => (
+              <figure className="vehicle-pricing-card" key={image.src}>
+                <Image
+                  className="vehicle-pricing-image"
+                  src={image.src}
+                  alt={image.alt[locale]}
+                  width={image.unoptimized ? 900 : 1200}
+                  height={image.unoptimized ? 586 : 800}
+                  sizes="(max-width: 840px) calc(100vw - 80px), 520px"
+                  unoptimized={image.unoptimized}
+                />
+                <figcaption className="vehicle-pricing-title">{image.caption[locale]}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+      {(pageKey === "about" || pageKey === "services" || pageKey === "booking") && (
+        <OperationalTrustStrip locale={locale} />
+      )}
+      {pageKey === "services" && <SectorVehicleTable locale={locale} />}
+      {pageKey === "services" && (
+        <section className="content-section">
+          <div className="container">
+            <article className="info-card">
+              <h2>{locale === "ar" ? "المدن التي نخدمها" : "Cities we serve"}</h2>
+              <p>{locale === "ar"
+                ? "استكشف تغطية تأجير الحافلات ونقل الموظفين حسب المدينة والمنطقة الصناعية."
+                : "Explore bus rental and staff transport coverage by city and industrial area."}</p>
+              <Link className="text-link" href={`/${locale}/service-areas`}>
+                {locale === "ar" ? "عرض مناطق الخدمة" : "View service areas"}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </article>
+          </div>
+        </section>
+      )}
       {pageKey === "about" && page.profile && (
         <section className="about-profile-section">
           <div className="container about-profile-layout" dir="ltr">
@@ -151,7 +324,29 @@ export function ContentPage({
                     </a>
                   </article>
                 ) : (
-                  <IconCard key={card.title} {...card} />
+                  <IconCard
+                    key={card.title}
+                    title={card.title}
+                    description={card.description}
+                    icon={card.icon}
+                    link={card.serviceSlug
+                      ? {
+                          href: `/${locale}/booking?service=${card.serviceSlug}`,
+                          label: locale === "ar" ? "اطلب عرض سعر" : "Get a Quote",
+                        }
+                      : card.detailSlug
+                        ? {
+                            href: `/${locale}/fleet/${card.detailSlug}`,
+                            label: locale === "ar" ? "تفاصيل المركبة" : "Vehicle details",
+                          }
+                        : undefined}
+                    detailsLink={card.serviceSlug
+                      ? {
+                          href: `/${locale}/services/${card.serviceSlug}`,
+                          label: locale === "ar" ? "تفاصيل الخدمة" : "View Service Details",
+                        }
+                      : undefined}
+                  />
                 ))}
               </div>
             )}
@@ -164,6 +359,7 @@ export function ContentPage({
           </div>
         </section>
       ))}
+      {pageKey === "fleet" && <FleetComparisonTable locale={locale} />}
       {pageKey === "special-offers" && (
         <section className="content-section section-muted offer-placeholder-section">
           <div className="container">
@@ -177,7 +373,7 @@ export function ContentPage({
           </div>
         </section>
       )}
-      {pageKey !== "booking" && page.faqs && (
+      {pageKey !== "booking" && faqGroups.length > 0 && (
         <section className="content-section faq-section">
           <div className="container faq-container">
             <div className="section-heading">
@@ -186,16 +382,33 @@ export function ContentPage({
                 <h2>{page.faqTitle ?? (locale === "ar" ? "إجابات عن أسئلتك" : "Answers to common questions")}</h2>
               </div>
             </div>
-            <div className="faq-list">
-              {page.faqs.map((faq) => (
-                <details className="faq-item" key={faq.question}>
-                  <summary>{faq.question}<ChevronDown size={18} aria-hidden="true" /></summary>
-                  <p>{faq.answer}</p>
-                </details>
+            <div className="faq-categories">
+              {faqGroups.map((group, index) => (
+                <section className="faq-category" key={group.title || `faq-group-${index}`}>
+                  {group.title && <h3>{group.title}</h3>}
+                  <div className="faq-list">
+                    {group.faqs.map((faq) => (
+                      <details className="faq-item" key={faq.question}>
+                        <summary>{faq.question}<ChevronDown size={18} aria-hidden="true" /></summary>
+                        <p>{faq.answer}</p>
+                      </details>
+                    ))}
+                  </div>
+                </section>
               ))}
             </div>
           </div>
         </section>
+      )}
+      {(pageKey === "special-offers" || pageKey === "faqs") && (
+        <FleetComparisonTable
+          locale={locale}
+          heading={
+            locale === "ar"
+              ? "مقارنة العقود والأسطول"
+              : "Contract & fleet comparison"
+          }
+        />
       )}
       {pageKey === "partners" && page.cta && (
         <section className="content-section section-muted">

@@ -2,7 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, BadgeCheck, CalendarDays, ChevronDown, Fuel, Snowflake, Thermometer, UsersRound } from "lucide-react";
 import { IconCard } from "@/components/IconCard";
+import { OperationalTrustStrip } from "@/components/OperationalTrustStrip";
+import { QuickAnswer } from "@/components/QuickAnswer";
 import { getCopy, type Locale } from "@/lib/content";
+import { getQuickAnswer } from "@/lib/seo";
 
 function RouteArtwork({ locale }: { locale: Locale }) {
   return (
@@ -51,6 +54,9 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <QuickAnswer locale={locale} answer={getQuickAnswer(locale, "home")} />
+      <OperationalTrustStrip locale={locale} />
+
       <section className="content-section services-section" id="services" aria-labelledby="services-heading">
         <div className="container">
           <div className="section-heading">
@@ -59,7 +65,20 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
           <div className="card-grid service-card-grid">
             {home.services.map((card) => (
-              <IconCard key={card.title} {...card} link={{ href: bookUrl, label: copy.ui.requestQuote }} />
+              <IconCard
+                key={card.title}
+                {...card}
+                link={{
+                  href: card.serviceSlug ? `${bookUrl}?service=${card.serviceSlug}` : bookUrl,
+                  label: copy.ui.requestQuote,
+                }}
+                detailsLink={card.serviceSlug
+                  ? {
+                      href: `${servicesUrl}/${card.serviceSlug}`,
+                      label: locale === "ar" ? "تفاصيل الخدمة" : "View Service Details",
+                    }
+                  : undefined}
+              />
             ))}
           </div>
         </div>
@@ -113,6 +132,12 @@ export function HomePage({ locale }: { locale: Locale }) {
               </ul>
             </div>
           </div>
+          <div className="vehicle-booking-cta">
+            <Link className="text-link" href={`/${locale}/service-areas`}>
+              {locale === "ar" ? "استكشف المدن التي نخدمها" : "Explore the cities we serve"}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
           <div className="section-heading vehicle-section-heading">
             <div>
               <span className="section-eyebrow">{locale === "ar" ? "الأسطول" : "Our Fleet"}</span>
@@ -142,6 +167,10 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <li><UsersRound size={18} aria-hidden="true" />{locale === "ar" ? "مع سائق محترف من الشركة — لا تتوفر القيادة الذاتية" : "Professional company driver included — no self-drive"}</li>
                 <li><Fuel size={18} aria-hidden="true" />{locale === "ar" ? "الوقود مشمول" : "Fuel included"}</li>
               </ul>
+              <Link className="text-link" href={`/${locale}/fleet/higer-51-seater-bus`}>
+                {locale === "ar" ? "تفاصيل حافلة هايجر 51 راكباً" : "View Higer 51-seater details"}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
             </article>
             <article className="vehicle-pricing-card">
               <Image
@@ -172,6 +201,35 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <li><UsersRound size={18} aria-hidden="true" />{locale === "ar" ? "مع سائق محترف من الشركة — لا تتوفر القيادة الذاتية" : "Professional company driver included — no self-drive"}</li>
                 <li><Fuel size={18} aria-hidden="true" />{locale === "ar" ? "الوقود مشمول" : "Fuel included"}</li>
               </ul>
+              <Link className="text-link" href={`/${locale}/fleet/toyota-coaster-22-seater`}>
+                {locale === "ar" ? "تفاصيل كوستر 22 راكباً" : "View 22-seater Coaster details"}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </article>
+            <article className="vehicle-pricing-card">
+              <Image
+                className="vehicle-pricing-image"
+                src="/images/toyota-coaster-2026.webp"
+                alt={locale === "ar" ? "باص كوستر 30 راكباً لعقود نقل الموظفين والشركات في الرياض" : "30-seat Toyota Coaster for staff transport contracts in Riyadh"}
+                width={1640}
+                height={640}
+                sizes="(max-width: 840px) calc(100vw - 80px), 520px"
+              />
+              <h3 className="vehicle-pricing-title">{locale === "ar" ? "تويوتا كوستر (30 راكباً)" : "Toyota Coaster (30-Seater)"}</h3>
+              <div className="vehicle-price">
+                <CalendarDays size={18} aria-hidden="true" />
+                <strong>{locale === "ar" ? "عقد مخصص" : "Custom"}</strong>
+                <span>{locale === "ar" ? "السعر حسب المتطلبات" : "Contract pricing"}</span>
+              </div>
+              <ul className="vehicle-inclusions">
+                <li><UsersRound size={18} aria-hidden="true" />{locale === "ar" ? "30 مقعداً" : "30 seats"}</li>
+                <li><UsersRound size={18} aria-hidden="true" />{locale === "ar" ? "سائق الشركة مشمول — لا تتوفر القيادة الذاتية" : "Company driver included — no self-drive"}</li>
+                <li><Fuel size={18} aria-hidden="true" />{locale === "ar" ? "الوقود مشمول" : "Fuel included"}</li>
+              </ul>
+              <Link className="text-link" href={`/${locale}/fleet/toyota-coaster-30-seater`}>
+                {locale === "ar" ? "تفاصيل كوستر 30 راكباً" : "View 30-seater Coaster details"}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
             </article>
           </div>
           <p className="vehicle-tax-note">

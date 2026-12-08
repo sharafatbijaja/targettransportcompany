@@ -22,10 +22,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning data-scroll-behavior="smooth">
-      <head>
+      <body>
+        {children}
         <GoogleTagManager />
-      </head>
-      <body>{children}</body>
+      </body>
     </html>
   );
 }

@@ -1,0 +1,92 @@
+# Target Transport Company — Detailed Reference
+
+## Company and contact information
+
+- Legal/display name used by the website: Target Transport Company
+- Website: https://www.targettransportcompany.sa
+- Address: Office No. 74, Al-Jaffal Commercial Center, King Fahad Branch Road, Utaiqah, Riyadh, Saudi Arabia
+- Main telephone: +966540328480
+- Email: targettransportcompanyksa@gmail.com
+- Operations contact: +966564927110
+- Booking and rates contact: +966504828229
+- Operational dispatch hubs: Riyadh (Utaiqah) and Dammam. They coordinate service requests across the 20 listed Saudi city areas; a particular route remains subject to access, availability and written confirmation.
+
+## Fleet and service terms
+
+Target Transport Company offers company-driven group transport with 22-seat and 30-seat Toyota Coasters and 51-seat Higer buses. Its stated fleet includes 500+ vehicles and model years from 2019 through 2026. A specific model year, configuration, vehicle and schedule are confirmed for each booking based on availability.
+
+- Toyota Coaster, 22 seats: SAR 700 per day or SAR 15,000 per month.
+- Toyota Coaster, 30 seats: custom contract pricing.
+- Higer bus, 51 seats: SAR 17,000 per month.
+- A company driver and fuel are included in the stated prices.
+- VAT is excluded from listed prices and should be shown in the final quote.
+- Self-drive rental is not offered.
+- Fleet availability, route, schedule, luggage fit, assigned vehicle, final price and contract terms require confirmation before travel.
+- Corporate invoice recipient, billing cadence and payment deadline are agreed in writing; the website does not publish fixed credit terms.
+
+## Operations, safety and compliance
+
+The company states that operations are arranged in line with applicable Transport General Authority (TGA) requirements. Service is provided with licensed drivers and comprehensive passenger insurance; request the relevant policy and coverage documents for the specific contract. GPS fleet tracking and 24/7 dispatch support are stated operational features. Backup vehicle replacement and response-time commitments are defined in the applicable contract or service-level agreement, not as one universal response-time guarantee. Customer, MODON, project and industrial-site HSE/access rules should be shared before service planning.
+
+## Industry services
+
+The bilingual website describes the following service categories. Vehicle selection and availability depend on group size, route and schedule.
+
+1. Construction and mega-project transport — contractor, worker and engineer routes; project access and shift plans.
+2. Corporate staff transportation — employee shuttles, office commutes and monthly corporate contracts.
+3. Industrial, factory and MODON transport — factory, warehouse and industrial-city routes, including multi-shift schedules.
+4. School and university bus rental — student, faculty and campus employee routes arranged with the institution.
+5. Hospital and healthcare staff transport — staff and shift transportation for healthcare facilities.
+6. Hajj and Umrah bus transport — group transport requests for pilgrim routes, including Makkah and Madinah corridors.
+7. Events, exhibitions and VIP transport — event shuttles and group movement; VIP GMC vehicles or vans may be requested subject to availability.
+8. Manpower agency bus leasing — staff and contractor transport for agency and employer requirements.
+9. Airport crew shuttle — crew and group transfers requested around airport schedules.
+10. Oil and gas contractor transport — workforce transport planned around contractor routes and site requirements.
+
+Industry service pages: [construction](https://www.targettransportcompany.sa/en/services/construction-mega-projects-transport), [corporate staff](https://www.targettransportcompany.sa/en/services/corporate-staff-transportation), [industrial/MODON](https://www.targettransportcompany.sa/en/services/industrial-factory-transport-modon), [schools/universities](https://www.targettransportcompany.sa/en/services/school-university-bus-rental), [healthcare](https://www.targettransportcompany.sa/en/services/hospital-healthcare-staff-transport), [Hajj/Umrah](https://www.targettransportcompany.sa/en/services/hajj-umrah-bus-transport), [events/VIP](https://www.targettransportcompany.sa/en/services/events-exhibitions-vip-transport), [manpower](https://www.targettransportcompany.sa/en/services/manpower-agency-bus-leasing), [airport crew](https://www.targettransportcompany.sa/en/services/airport-crew-shuttle-riyadh), [oil and gas](https://www.targettransportcompany.sa/en/services/oil-gas-contractors-transport). Arabic pages use the same service paths under `/ar/`.
+
+## Saudi city coverage reference
+
+These are the city and regional service-area pages published by the company. Listed locations describe potential service corridors, not guaranteed access or vehicle availability for every booking.
+
+### Central Saudi Arabia
+
+- Riyadh — Utaiqah dispatch hub; KAFD and Olaya; Diriyah and Qiddiya; King Khalid International Airport (RUH); MODON Riyadh 1, 2 and 3.
+- Al Kharj — MODON Al Kharj; dairy and agricultural-industrial plants; Prince Sattam bin Abdulaziz University; Riyadh–Al Kharj corridor.
+- Buraydah and Qassim — Qassim Industrial City; Qassim University; Prince Nayef bin Abdulaziz International Airport (ELQ); Qassim–Riyadh corridor.
+
+### Western Saudi Arabia
+
+- Jeddah — King Abdulaziz International Airport (JED); Jeddah Islamic Port; North and South industrial cities; Obhur; Jeddah–Makkah corridor.
+- Makkah — Haram access corridors; Aziziyah and Kudai; pilgrim hotel zones; Makkah–Jeddah and Makkah–Madinah routes, subject to applicable access arrangements.
+- Madinah — Central Haram zone; Prince Mohammad bin Abdulaziz Airport (MED); Quba and Miqat Dhul Hulayfah routes.
+- Taif — Al Hada and Al Shafa; Taif University; Makkah–Taif and Miqat corridors.
+- Yanbu — Royal Commission Yanbu; refineries; Red Sea industrial port.
+- Rabigh and KAEC — King Abdullah Port; Petro Rabigh; Industrial Valley.
+
+### Eastern Saudi Arabia
+
+- Dammam — Dammam dispatch operations; MODON Dammam 1, 2 and 3; King Abdulaziz Port; King Fahd International Airport (DMM); Dammam–Riyadh corridor.
+- Jubail — Royal Commission Jubail 1 and 2; petrochemical and energy contractor locations; Dammam–Jubail corridor.
+- Al Khobar — Corniche business towers; Thuqbah; King Fahd Causeway corridor.
+- Al Ahsa and Hofuf — Hofuf and Al-Mubarraz; King Faisal University; energy and industrial sites.
+- Dhahran — Dhahran Techno Valley; King Fahd University of Petroleum and Minerals (KFUPM); energy contractor compounds.
+- Hafar Al Batin — northern contractor camps; King Khalid Military City corridor.
+
+### Northern Saudi Arabia
+
+- Tabuk — Tabuk Regional Airport (TUU); Red Sea and NEOM logistics corridor.
+- NEOM Sharma — Sharma; The Line, Oxagon, Trojena and Sindalah contractor logistics, subject to project access and approval.
+
+### Southern Saudi Arabia
+
+- Abha — Asir tourism routes; Soudah; Abha International Airport (AHB); King Khalid University.
+- Khamis Mushait — Asir Industrial City; Abha–Khamis Mushait commercial corridor.
+- Jazan — Jazan City for Primary and Downstream Industries; Jizan Port; Jizan Regional Airport (GIZ).
+
+## Core pages and Arabic equivalents
+
+- English: [Fleet](https://www.targettransportcompany.sa/en/fleet), [Services](https://www.targettransportcompany.sa/en/services), [Service areas](https://www.targettransportcompany.sa/en/service-areas), [FAQs](https://www.targettransportcompany.sa/en/faqs), [Booking](https://www.targettransportcompany.sa/en/booking), [About](https://www.targettransportcompany.sa/en/about), [Contact](https://www.targettransportcompany.sa/en/contact).
+- العربية: [الأسطول](https://www.targettransportcompany.sa/ar/fleet), [الخدمات](https://www.targettransportcompany.sa/ar/services), [مناطق الخدمة](https://www.targettransportcompany.sa/ar/service-areas), [الأسئلة الشائعة](https://www.targettransportcompany.sa/ar/faqs), [الحجز](https://www.targettransportcompany.sa/ar/booking), [من نحن](https://www.targettransportcompany.sa/ar/about), [اتصل بنا](https://www.targettransportcompany.sa/ar/contact).
+
+Booking requests require company confirmation of vehicle availability, pricing, schedule and service terms. This reference does not represent a booking confirmation or a guarantee of access to a project, airport, port or industrial site.

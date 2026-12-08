@@ -1,7 +1,5 @@
-"use client";
-
-import { useLayoutEffect, useRef } from "react";
-import { useServerInsertedHTML } from "next/navigation";
+/* eslint-disable @next/next/no-before-interactive-script-outside-document -- Next.js 16 documents this strategy in App Router root layouts. */
+import Script from "next/script";
 
 const themeInitScript = `
   try {
@@ -18,27 +16,9 @@ const themeInitScript = `
 `;
 
 export function ThemeInitScript() {
-  const inserted = useRef(false);
-
-  useServerInsertedHTML(() => {
-    if (inserted.current) return null;
-    inserted.current = true;
-    return <script id="theme-init" dangerouslySetInnerHTML={{ __html: themeInitScript }} />;
-  });
-
-  useLayoutEffect(() => {
-    try {
-      const savedTheme = localStorage.getItem("target-theme");
-      const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const theme =
-        savedTheme === "light" || savedTheme === "dark"
-          ? savedTheme
-          : systemPrefersDark
-            ? "dark"
-            : "light";
-      document.documentElement.dataset.theme = theme;
-    } catch {}
-  }, []);
-
-  return null;
+  return (
+    <Script id="theme-init" strategy="beforeInteractive">
+      {themeInitScript}
+    </Script>
+  );
 }

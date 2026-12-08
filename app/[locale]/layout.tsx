@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import { FloatingActions } from "@/components/FloatingActions";
 import { Footer } from "@/components/Footer";
 import { GoogleTagManager } from "@/components/GoogleTagManager";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeInitScript } from "@/components/ThemeInitScript";
 import { isLocale, locales } from "@/lib/content";
 import { siteImageUrl, siteUrl } from "@/lib/site";
+import { createBusinessEntityGraph } from "@/lib/seo";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -38,15 +40,14 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} suppressHydrationWarning data-scroll-behavior="smooth">
-      <head>
-        <GoogleTagManager />
-        <ThemeInitScript />
-      </head>
       <body>
+        <ThemeInitScript />
+        <JsonLd data={createBusinessEntityGraph()} />
         <SiteHeader locale={locale} />
         {children}
         <Footer locale={locale} />
         <FloatingActions locale={locale} />
+        <GoogleTagManager />
       </body>
     </html>
   );
