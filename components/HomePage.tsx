@@ -68,10 +68,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               <IconCard
                 key={card.title}
                 {...card}
-                link={{
-                  href: card.serviceSlug ? `${bookUrl}?service=${card.serviceSlug}` : bookUrl,
-                  label: copy.ui.requestQuote,
-                }}
                 detailsLink={card.serviceSlug
                   ? {
                       href: `${servicesUrl}/${card.serviceSlug}`,
