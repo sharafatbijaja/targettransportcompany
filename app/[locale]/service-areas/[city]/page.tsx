@@ -5,6 +5,7 @@ import { getCityFAQs, getServiceCity, serviceCities } from "@/lib/service-areas"
 import { createServiceCityMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 type Props = { params: Promise<{ locale: string; city: string }> };
 
@@ -22,7 +23,15 @@ export async function generateMetadata({ params }: Props) {
   return createServiceCityMetadata(locale, city);
 }
 
-export default async function Page({ params }: Props) {
+export default function Page({ params }: Props) {
+  return (
+    <Suspense fallback={null}>
+      <ServiceAreaCityDetails params={params} />
+    </Suspense>
+  );
+}
+
+async function ServiceAreaCityDetails({ params }: Props) {
   const { locale, city: slug } = await params;
   if (!isLocale(locale)) notFound();
   const city = getServiceCity(slug);
