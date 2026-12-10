@@ -110,7 +110,11 @@ export function InquiryForm({
     >
       <div className="form-heading">
         <span className="section-eyebrow">{copy.ui.book}</span>
-        <h2 id="inquiry-form-title">{labels.formTitle}</h2>
+        {kind === "booking" ? (
+          <h1 id="inquiry-form-title">{labels.formTitle}</h1>
+        ) : (
+          <h2 id="inquiry-form-title">{labels.formTitle}</h2>
+        )}
         <p>{kind === "booking" || whatsappNumber ? labels.formNote : copy.ui.configureWhatsapp}</p>
       </div>
       <form className={`inquiry-form${kind === "booking" ? " booking-form" : ""}`} onSubmit={handleSubmit}>

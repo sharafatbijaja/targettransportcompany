@@ -144,33 +144,6 @@ export function HomePage({ locale }: { locale: Locale }) {
             <article className="vehicle-pricing-card">
               <Image
                 className="vehicle-pricing-image"
-                src="/images/higer-bus-51seats.webp"
-                alt={locale === "ar" ? "حافلة هايجر 51 مقعد للإيجار الشهري للشركات والمشاريع في الرياض مع سائق" : "51-seater Higer bus for monthly corporate and project rental in Riyadh with driver"}
-                width={1640}
-                height={640}
-                sizes="(max-width: 840px) calc(100vw - 80px), 520px"
-              />
-              <h3 className="vehicle-pricing-title">{locale === "ar" ? "حافلة هايجر (51 راكب)" : "Higer Bus (51-Seater)"}</h3>
-              <div className="vehicle-price">
-                <CalendarDays size={18} aria-hidden="true" />
-                <strong>17,000</strong>
-                <span>{locale === "ar" ? "ريال / شهريًا" : "SAR / month"}</span>
-              </div>
-              <ul className="vehicle-inclusions">
-                <li><UsersRound size={18} aria-hidden="true" />{locale === "ar" ? "51 مقعدًا" : "51 seats"}</li>
-                <li><Snowflake size={18} aria-hidden="true" />{locale === "ar" ? "مكيّف هواء مركزي" : "Heavy-duty Air conditioning"}</li>
-                <li><Thermometer size={18} aria-hidden="true" />{locale === "ar" ? "مدفأة" : "Heater"}</li>
-                <li><UsersRound size={18} aria-hidden="true" />{locale === "ar" ? "مع سائق محترف من الشركة — لا تتوفر القيادة الذاتية" : "Professional company driver included — no self-drive"}</li>
-                <li><Fuel size={18} aria-hidden="true" />{locale === "ar" ? "الوقود مشمول" : "Fuel included"}</li>
-              </ul>
-              <Link className="text-link" href={`/${locale}/fleet/higer-51-seater-bus`}>
-                {locale === "ar" ? "تفاصيل حافلة هايجر 51 راكباً" : "View Higer 51-seater details"}
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
-            </article>
-            <article className="vehicle-pricing-card">
-              <Image
-                className="vehicle-pricing-image"
                 src="/images/toyota-coaster-2026.webp"
                 alt={locale === "ar" ? "باص تويوتا كوستر 22 مقعد للإيجار اليومي والشهري في المملكة العربية السعودية" : "22-seater Toyota Coaster minibus for daily and monthly lease in Saudi Arabia"}
                 width={1640}
@@ -205,7 +178,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <article className="vehicle-pricing-card">
               <Image
                 className="vehicle-pricing-image"
-                src="/images/toyota-coaster-2026.webp"
+                src="/images/toyota-coaster-30-seats.webp"
                 alt={locale === "ar" ? "باص كوستر 30 راكباً لعقود نقل الموظفين والشركات في الرياض" : "30-seat Toyota Coaster for staff transport contracts in Riyadh"}
                 width={1640}
                 height={640}
@@ -224,6 +197,33 @@ export function HomePage({ locale }: { locale: Locale }) {
               </ul>
               <Link className="text-link" href={`/${locale}/fleet/toyota-coaster-30-seater`}>
                 {locale === "ar" ? "تفاصيل كوستر 30 راكباً" : "View 30-seater Coaster details"}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </article>
+            <article className="vehicle-pricing-card">
+              <Image
+                className="vehicle-pricing-image"
+                src="/images/higer-bus-51seats.webp"
+                alt={locale === "ar" ? "حافلة هايجر 51 مقعد للإيجار الشهري للشركات والمشاريع في الرياض مع سائق" : "51-seater Higer bus for monthly corporate and project rental in Riyadh with driver"}
+                width={1640}
+                height={640}
+                sizes="(max-width: 840px) calc(100vw - 80px), 520px"
+              />
+              <h3 className="vehicle-pricing-title">{locale === "ar" ? "حافلة هايجر (51 راكب)" : "Higer Bus (51-Seater)"}</h3>
+              <div className="vehicle-price">
+                <CalendarDays size={18} aria-hidden="true" />
+                <strong>17,000</strong>
+                <span>{locale === "ar" ? "ريال / شهريًا" : "SAR / month"}</span>
+              </div>
+              <ul className="vehicle-inclusions">
+                <li><UsersRound size={18} aria-hidden="true" />{locale === "ar" ? "51 مقعدًا" : "51 seats"}</li>
+                <li><Snowflake size={18} aria-hidden="true" />{locale === "ar" ? "مكيّف هواء مركزي" : "Heavy-duty Air conditioning"}</li>
+                <li><Thermometer size={18} aria-hidden="true" />{locale === "ar" ? "مدفأة" : "Heater"}</li>
+                <li><UsersRound size={18} aria-hidden="true" />{locale === "ar" ? "مع سائق محترف من الشركة — لا تتوفر القيادة الذاتية" : "Professional company driver included — no self-drive"}</li>
+                <li><Fuel size={18} aria-hidden="true" />{locale === "ar" ? "الوقود مشمول" : "Fuel included"}</li>
+              </ul>
+              <Link className="text-link" href={`/${locale}/fleet/higer-51-seater-bus`}>
+                {locale === "ar" ? "تفاصيل حافلة هايجر 51 راكباً" : "View Higer 51-seater details"}
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </article>

@@ -520,6 +520,74 @@ html[data-theme="dark"] .brand-logo-theme .brand-logo-dark,
   margin-bottom: 0px;
 }
 
+.vehicle-pricing-grid.about-image-only-grid {
+  grid-template-columns: 1fr;
+}
+
+.vehicle-pricing-card.about-image-only-card {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.vehicle-pricing-grid.services-overview-grid {
+  grid-template-columns: 1fr;
+}
+
+.vehicle-pricing-card.services-overview-card {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.services-overview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.about-main-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about-coverage-figure {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: center;
+  max-width: none;
+  margin: 0;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.about-coverage-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.about-coverage-figure figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.about-values-grid > .info-card {
+  grid-column: 2;
+}
+
 .about-profile-layout {
   display: grid;
   grid-template-columns: minmax(0, 620px) 260px;
@@ -1431,6 +1499,11 @@ html[data-theme="dark"] .closing-section,
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.content-section .card-grid.about-values-grid:not(.service-card-grid):has(.about-coverage-figure) {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: stretch;
+}
+
 .service-card-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
@@ -1499,6 +1572,45 @@ html[data-theme="dark"] .service-card-grid .text-link:hover {
   padding-block: 12px 40px;
 }
 
+.booking-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  align-items: stretch;
+  gap: 24px;
+}
+
+.booking-form-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 640px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.booking-form-image-content {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 900px) {
+  .booking-form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form-image {
+    min-height: 0;
+    max-height: 620px;
+    aspect-ratio: 584 / 878;
+  }
+}
+
 .booking-form-panel {
   width: min(850px, 100%);
   padding: clamp(18px, 3vw, 28px);
@@ -1508,6 +1620,7 @@ html[data-theme="dark"] .service-card-grid .text-link:hover {
   margin-bottom: 16px;
 }
 
+.booking-form-panel .form-heading h1,
 .booking-form-panel .form-heading h2 {
   font-size: clamp(18.7px, 2.125vw, 23.8px);
 }
@@ -1521,6 +1634,7 @@ html[data-theme="dark"] .service-card-grid .text-link:hover {
   margin-bottom: 25px;
 }
 
+.form-heading h1,
 .form-heading h2 {
   margin: 0;
   font-size: clamp(22.1px, 2.55vw, 28.9px);
@@ -2131,6 +2245,18 @@ html[data-theme="dark"] .service-card-grid .text-link:hover {
   .contact-page .card-grid,
   .content-section .card-grid:not(.service-card-grid):has(.info-card:nth-child(4)) {
     grid-template-columns: 1fr;
+  }
+
+  .content-section .card-grid.about-values-grid:not(.service-card-grid):has(.about-coverage-figure) {
+    grid-template-columns: 1fr;
+  }
+
+  .about-values-grid .about-coverage-figure {
+    grid-row: auto;
+  }
+
+  .about-values-grid > .info-card {
+    grid-column: 1;
   }
 
   .service-card-grid {

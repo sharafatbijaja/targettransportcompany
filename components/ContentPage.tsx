@@ -30,27 +30,19 @@ const pageImages: Record<
 > = {
   about: [
     {
-      src: "/images/target-transport-company-img.jpeg",
+      src: "/images/About-us-page-image-one.webp",
       caption: { en: "Modern company transport fleet", ar: "أسطول حديث لنقل الشركات" },
       alt: { en: "Target Transport Company bus and Coaster fleet in Riyadh", ar: "أسطول حافلات وكوستر شركة تارجت ترانسبورت في الرياض" },
-    },
-    {
-      src: "/images/target-transport-company-office.webp",
-      caption: { en: "Riyadh office", ar: "مكتب الشركة في الرياض" },
-      alt: { en: "Target Transport Company office in Riyadh", ar: "مكتب شركة تارجت ترانسبورت في الرياض" },
     },
   ],
   services: [
     {
-      src: "/images/saudi-routes-hero.svg",
-      caption: { en: "Transport routes across Saudi Arabia", ar: "مسارات النقل في السعودية" },
-      alt: { en: "Corporate bus rental and transport routes across Saudi Arabia", ar: "تأجير حافلات الشركات ومسارات النقل في السعودية" },
-      unoptimized: true,
-    },
-    {
-      src: "/images/higer-bus-51seats.webp",
-      caption: { en: "High-capacity company transport", ar: "نقل الشركات بالحافلات الكبيرة" },
-      alt: { en: "51-seat Higer bus for company staff transport in Riyadh", ar: "حافلة هايجر 51 راكباً لنقل موظفي الشركات في الرياض" },
+      src: "/images/Services-overview.webp",
+      caption: { en: "", ar: "" },
+      alt: {
+        en: "Corporate bus rental and transport routes across Saudi Arabia with a 51-seat Higer bus for company staff transport in Riyadh",
+        ar: "تأجير حافلات الشركات ومسارات النقل في السعودية مع حافلة هايجر 51 راكباً لنقل موظفي الشركات في الرياض",
+      },
     },
   ],
   fleet: [
@@ -165,52 +157,46 @@ export function ContentPage({
         intro={pageKey === "booking" ? "" : page.intro}
       />
       {quickAnswer && <QuickAnswer locale={locale} answer={quickAnswer} />}
-      <section className="content-section page-image-section">
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <span className="section-eyebrow">{page.eyebrow}</span>
-              <h2>{locale === "ar" ? "خدمات النقل والأسطول" : "Transport and fleet services"}</h2>
-            </div>
-          </div>
-          <div className="vehicle-pricing-grid">
-            {pageImages[pageKey].map((image) => (
-              <figure className="vehicle-pricing-card" key={image.src}>
-                <Image
-                  className="vehicle-pricing-image"
-                  src={image.src}
-                  alt={image.alt[locale]}
-                  width={image.unoptimized ? 900 : 1200}
-                  height={image.unoptimized ? 586 : 800}
-                  sizes="(max-width: 840px) calc(100vw - 80px), 520px"
-                  unoptimized={image.unoptimized}
-                />
-                <figcaption className="vehicle-pricing-title">{image.caption[locale]}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-      {(pageKey === "about" || pageKey === "services" || pageKey === "booking") && (
-        <OperationalTrustStrip locale={locale} />
-      )}
-      {pageKey === "services" && <SectorVehicleTable locale={locale} />}
-      {pageKey === "services" && (
-        <section className="content-section">
+      {pageKey !== "booking" && (
+        <section className="content-section page-image-section">
           <div className="container">
-            <article className="info-card">
-              <h2>{locale === "ar" ? "المدن التي نخدمها" : "Cities we serve"}</h2>
-              <p>{locale === "ar"
-                ? "استكشف تغطية تأجير الحافلات ونقل الموظفين حسب المدينة والمنطقة الصناعية."
-                : "Explore bus rental and staff transport coverage by city and industrial area."}</p>
-              <Link className="text-link" href={`/${locale}/service-areas`}>
-                {locale === "ar" ? "عرض مناطق الخدمة" : "View service areas"}
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
-            </article>
+            {pageKey !== "about" && pageKey !== "services" && (
+              <div className="section-heading">
+                <div>
+                  <span className="section-eyebrow">{page.eyebrow}</span>
+                  <h2>{locale === "ar" ? "خدمات النقل والأسطول" : "Transport and fleet services"}</h2>
+                </div>
+              </div>
+            )}
+            <div className={`vehicle-pricing-grid${pageKey === "about" ? " about-image-only-grid" : ""}${pageKey === "services" ? " services-overview-grid" : ""}`}>
+              {pageImages[pageKey].map((image) => (
+                <figure className={`vehicle-pricing-card${pageKey === "about" ? " about-image-only-card" : ""}${pageKey === "services" ? " services-overview-card" : ""}`} key={image.src}>
+                  <Image
+                    className={pageKey === "about" ? "about-main-image" : pageKey === "services" ? "services-overview-image" : "vehicle-pricing-image"}
+                    src={image.src}
+                    alt={image.alt[locale]}
+                    width={pageKey === "about" ? 1112 : pageKey === "services" ? 1160 : image.unoptimized ? 900 : 1200}
+                    height={pageKey === "about" ? 405 : pageKey === "services" ? 650 : image.unoptimized ? 586 : 800}
+                    sizes={pageKey === "about"
+                      ? "(max-width: 1208px) calc(100vw - 48px), 1160px"
+                      : pageKey === "services"
+                        ? "(max-width: 1208px) calc(100vw - 48px), 1160px"
+                        : "(max-width: 840px) calc(100vw - 80px), 520px"}
+                    unoptimized={image.unoptimized}
+                  />
+                  {pageKey !== "about" && pageKey !== "services" && (
+                    <figcaption className="vehicle-pricing-title">{image.caption[locale]}</figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
       )}
+      {(pageKey === "about" || pageKey === "services") && (
+        <OperationalTrustStrip locale={locale} />
+      )}
+      {pageKey === "services" && <SectorVehicleTable locale={locale} />}
       {pageKey === "about" && page.profile && (
         <section className="about-profile-section">
           <div className="container about-profile-layout" dir="ltr">
@@ -245,7 +231,23 @@ export function ContentPage({
               {section.description && <p>{section.description}</p>}
             </div>
             {!!section.cards?.length && (
-              <div className="card-grid">
+              <div className={`card-grid${pageKey === "about" && index === 0 ? " about-values-grid" : ""}`}>
+                {pageKey === "about" && index === 0 && (
+                  <figure className="about-coverage-figure">
+                    <Image
+                      src="/images/about-page-image-2.webp"
+                      alt={locale === "ar"
+                        ? "خريطة تغطية شركة تارجت ترانسبورت في السعودية مع إبراز الرياض"
+                        : "Target Transport Company Saudi Arabia service coverage map highlighting Riyadh"}
+                      width={1140}
+                      height={663}
+                      sizes="(max-width: 840px) calc(100vw - 80px), 420px"
+                    />
+                    <figcaption>
+                      {locale === "ar" ? "تغطية خدمات النقل في المملكة العربية السعودية" : "Transport service coverage across Saudi Arabia"}
+                    </figcaption>
+                  </figure>
+                )}
                 {section.cards.map((card) => card.phoneContacts ? (
                   <article className="info-card contact-phone-card" key={card.title}>
                     <span className="card-icon" aria-hidden="true"><Phone size={21} /></span>
@@ -329,12 +331,7 @@ export function ContentPage({
                     title={card.title}
                     description={card.description}
                     icon={card.icon}
-                    link={card.serviceSlug
-                      ? {
-                          href: `/${locale}/booking?service=${card.serviceSlug}`,
-                          label: locale === "ar" ? "اطلب عرض سعر" : "Get a Quote",
-                        }
-                      : card.detailSlug
+                    link={card.detailSlug
                         ? {
                             href: `/${locale}/fleet/${card.detailSlug}`,
                             label: locale === "ar" ? "تفاصيل المركبة" : "Vehicle details",
@@ -425,9 +422,22 @@ export function ContentPage({
         </section>
       )}
       {pageKey === "booking" && page.action && (
-        <section className={`content-section section-muted${pageKey === "booking" ? " booking-form-section" : ""}`}>
-          <div className="container form-container">
+        <section className="content-section section-muted booking-form-section">
+          <div className="container booking-form-layout">
             <InquiryForm locale={locale} kind={page.action} />
+            <div className="booking-form-image">
+              <Image
+                src="/images/booking-page-targettransportcompany.webp"
+                alt={locale === "ar"
+                  ? "حافلة شركة تارجت ترانسبورت لنقل الركاب"
+                  : "Target Transport Company bus ready for passenger transport"}
+                width={584}
+                height={878}
+                sizes="(max-width: 900px) calc(100vw - 48px), 350px"
+                loading="eager"
+                className="booking-form-image-content"
+              />
+            </div>
           </div>
         </section>
       )}

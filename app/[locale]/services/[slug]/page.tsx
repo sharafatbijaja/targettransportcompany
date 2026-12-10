@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { IndustryServicePage } from "@/components/IndustryServicePage";
 import { industryServiceSlugs, isIndustryServiceSlug } from "@/lib/industry-services";
 import { isLocale, locales } from "@/lib/content";
@@ -18,7 +19,15 @@ export async function generateMetadata({ params }: Props) {
   return createIndustryServiceMetadata(locale, slug);
 }
 
-export default async function Page({ params }: Props) {
+export default function Page({ params }: Props) {
+  return (
+    <Suspense fallback={null}>
+      <IndustryServiceDetails params={params} />
+    </Suspense>
+  );
+}
+
+async function IndustryServiceDetails({ params }: Props) {
   const { locale, slug } = await params;
   if (!isLocale(locale) || !isIndustryServiceSlug(slug)) notFound();
   return <IndustryServicePage locale={locale} slug={slug} />;
