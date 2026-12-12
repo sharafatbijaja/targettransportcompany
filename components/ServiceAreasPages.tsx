@@ -250,7 +250,17 @@ export function ServiceAreasHubPage({ locale }: { locale: Locale }) {
               </div>
               <div className="card-grid card-grid-three">
                 {region.cities.map((city) => (
-                  <article className="info-card" key={city.slug}>
+                  <article className="info-card service-area-city-card" key={city.slug}>
+                    <Image
+                      className="service-area-city-image"
+                      src={city.images[0]}
+                      alt={locale === "ar"
+                        ? `تأجير حافلات ${city.name.ar} ونقل الموظفين في السعودية`
+                        : `${city.keywords.en[0]} and staff transport in ${city.name.en}, Saudi Arabia`}
+                      width={700}
+                      height={450}
+                      sizes="(max-width: 840px) calc(100vw - 90px), 350px"
+                    />
                     <h3>{city.name[locale]}</h3>
                     <p>{city.districts[locale][0]} · {city.industrialHubs[locale][0]}</p>
                     <Link className="text-link" href={`${path}/${city.slug}`}>
@@ -285,6 +295,15 @@ export function ServiceAreaCityPage({
   const fleetAlt = locale === "ar"
     ? `أسطول كوستر وهايجر لخدمات ${city.keywords.ar[0]} والرحلات الجماعية`
     : `${city.name.en} staff transport fleet with Toyota Coaster and Higer bus options`;
+  const imageAlts = city.images.map((_, index) => (
+    index === 0
+      ? imageBaseAlt
+      : index === 1
+        ? fleetAlt
+        : locale === "ar"
+          ? `${city.keywords.ar[1] ?? city.keywords.ar[0]} وخدمات الحافلات في ${city.name.ar}`
+          : `${city.keywords.en[2] ?? city.keywords.en[0]} and local bus charter in ${city.name.en}`
+  ));
   const description = typeof labels.intro === "function" ? labels.intro(city) : "";
 
   return (
@@ -316,29 +335,20 @@ export function ServiceAreaCityPage({
               <h2>{labels.imageHeading}</h2>
             </div>
           </div>
-          <div className="vehicle-pricing-grid">
-            <figure className="vehicle-pricing-card">
-              <Image
-                className="vehicle-pricing-image"
-                src={`/images/placeholder-image-${city.imageNumber}.webp`}
-                alt={imageBaseAlt}
-                width={1140}
-                height={878}
-                sizes="(max-width: 840px) calc(100vw - 80px), 520px"
-              />
-              <figcaption className="vehicle-pricing-title">{imageBaseAlt}</figcaption>
-            </figure>
-            <figure className="vehicle-pricing-card">
-              <Image
-                className="vehicle-pricing-image"
-                src={`/images/placeholder-image-${city.fleetImageNumber}.webp`}
-                alt={fleetAlt}
-                width={1140}
-                height={878}
-                sizes="(max-width: 840px) calc(100vw - 80px), 520px"
-              />
-              <figcaption className="vehicle-pricing-title">{fleetAlt}</figcaption>
-            </figure>
+          <div className={`vehicle-pricing-grid${city.images.length > 2 ? " service-area-three-image-grid" : ""}`}>
+            {city.images.map((image, index) => (
+              <figure className="vehicle-pricing-card" key={image}>
+                <Image
+                  className="vehicle-pricing-image"
+                  src={image}
+                  alt={imageAlts[index]}
+                  width={1140}
+                  height={878}
+                  sizes="(max-width: 840px) calc(100vw - 80px), 520px"
+                />
+                <figcaption className="vehicle-pricing-title">{imageAlts[index]}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>

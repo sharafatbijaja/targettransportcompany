@@ -5,7 +5,7 @@ import { FleetComparisonTable } from "@/components/FleetComparisonTable";
 import { JsonLd } from "@/components/JsonLd";
 import { PageIntro } from "@/components/PageIntro";
 import { QuickAnswer } from "@/components/QuickAnswer";
-import { getIndustryService, industryServiceSlugs, type IndustryServiceSlug } from "@/lib/industry-services";
+import { getIndustryService, getIndustryServiceImage, industryServiceSlugs, type IndustryServiceSlug } from "@/lib/industry-services";
 import { serviceCities } from "@/lib/service-areas";
 import { siteUrl } from "@/lib/site";
 import type { Locale } from "@/lib/content";
@@ -136,21 +136,19 @@ export function IndustryServicePage({
             </div>
           </div>
           <div className="vehicle-pricing-grid">
-            {service.images.map((imageNumber, index) => (
-              <figure className="vehicle-pricing-card" key={imageNumber}>
-                <Image
-                  className="vehicle-pricing-image"
-                  src={`/images/placeholder-image-${imageNumber}.webp`}
-                  alt={service.imageAlts[index][locale]}
-                  width={1140}
-                  height={878}
-                  sizes="(max-width: 840px) calc(100vw - 80px), 520px"
-                />
-                <figcaption className="vehicle-pricing-title">
-                  {service.imageAlts[index][locale]}
-                </figcaption>
-              </figure>
-            ))}
+            <figure className="vehicle-pricing-card">
+              <Image
+                className="vehicle-pricing-image"
+                src={getIndustryServiceImage(slug)}
+                alt={service.imageAlts[0][locale]}
+                width={1140}
+                height={878}
+                sizes="(max-width: 840px) calc(100vw - 80px), 520px"
+              />
+              <figcaption className="vehicle-pricing-title">
+                {service.imageAlts[0][locale]}
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

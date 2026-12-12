@@ -51,6 +51,7 @@ import {
   Van,
   type LucideIcon,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 const icons: Record<string, LucideIcon> = {
@@ -111,21 +112,41 @@ export function IconCard({
   icon,
   link,
   detailsLink,
+  artwork,
 }: {
   title: string;
   description: string;
   icon: string;
   link?: { href: string; label: string };
   detailsLink?: { href: string; label: string };
+  artwork?: { src: string; alt: string };
 }) {
   const Icon = icons[icon] ?? ArrowUpRight;
+  const links = (
+    <>
+      {link && <Link className="text-link" href={link.href}>{link.label}<ArrowUpRight size={15} aria-hidden="true" /></Link>}
+      {detailsLink && <Link className="text-link" href={detailsLink.href}>{detailsLink.label}<ArrowUpRight size={15} aria-hidden="true" /></Link>}
+    </>
+  );
+
   return (
-    <article className="info-card">
+    <article className={`info-card${artwork ? " info-card-with-artwork" : ""}`}>
       <span className="card-icon" aria-hidden="true"><Icon size={21} /></span>
       <h3>{title}</h3>
       <p>{description}</p>
-      {link && <Link className="text-link" href={link.href}>{link.label}<ArrowUpRight size={15} aria-hidden="true" /></Link>}
-      {detailsLink && <Link className="text-link" href={detailsLink.href}>{detailsLink.label}<ArrowUpRight size={15} aria-hidden="true" /></Link>}
+      {artwork ? (
+        <div className="service-card-artwork-row">
+          <Image
+            className="service-card-artwork"
+            src={artwork.src}
+            alt={artwork.alt}
+            width={600}
+            height={400}
+            sizes="(max-width: 600px) 90px, 110px"
+          />
+          <div className="service-card-artwork-links">{links}</div>
+        </div>
+      ) : links}
     </article>
   );
 }

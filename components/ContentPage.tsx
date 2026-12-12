@@ -11,6 +11,7 @@ import { SocialIcons } from "@/components/SocialIcons";
 import { TrackedNumberLink } from "@/components/TrackedNumberLink";
 import Link from "next/link";
 import { getCopy, type Locale, type PageKey } from "@/lib/content";
+import { getIndustryService, getIndustryServiceImage } from "@/lib/industry-services";
 import { getQuickAnswer } from "@/lib/seo";
 import {
   getNumberTrackValue,
@@ -158,7 +159,7 @@ export function ContentPage({
       />
       {quickAnswer && <QuickAnswer locale={locale} answer={quickAnswer} />}
       {pageKey !== "booking" && (
-        <section className="content-section page-image-section">
+        <section className="content-section page-image-section pb-0">
           <div className="container">
             {pageKey !== "about" && pageKey !== "services" && (
               <div className="section-heading">
@@ -331,6 +332,12 @@ export function ContentPage({
                     title={card.title}
                     description={card.description}
                     icon={card.icon}
+                    artwork={pageKey === "services" && card.serviceSlug
+                      ? {
+                          src: getIndustryServiceImage(card.serviceSlug),
+                          alt: getIndustryService(card.serviceSlug).imageAlts[0][locale],
+                        }
+                      : undefined}
                     link={card.detailSlug
                         ? {
                             href: `/${locale}/fleet/${card.detailSlug}`,

@@ -1554,6 +1554,58 @@ html[data-theme="dark"] .service-card-grid .text-link:hover {
   flex: 0 0 auto;
 }
 
+.info-card-with-artwork {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card-artwork-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.service-card-artwork {
+  width: 96px;
+  height: 68px;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.service-card-artwork-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.service-card-artwork-links .text-link {
+  width: fit-content;
+  margin-top: 0;
+}
+
+.service-area-city-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-area-city-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 15px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.service-area-three-image-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .form-container {
   display: flex;
   justify-content: center;
@@ -2349,4 +2401,10 @@ html[data-theme="dark"] .service-card-grid .text-link:hover {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+
+.page-image-section{
+  padding-bottom: 0 !important;
+  padding-top: 100px !important;
 }

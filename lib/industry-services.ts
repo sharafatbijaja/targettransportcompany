@@ -18,7 +18,6 @@ export type IndustryServiceSlug = (typeof industryServiceSlugs)[number];
 type Localized = Record<Locale, string>;
 
 type IndustryService = {
-  images: [number, number];
   name: Localized;
   title: Localized;
   description: Localized;
@@ -30,9 +29,25 @@ type IndustryService = {
   faqs: Record<Locale, { question: string; answer: string }[]>;
 };
 
+const industryServiceImageFiles: Record<IndustryServiceSlug, string> = {
+  "construction-mega-projects-transport": "Construction & Mega-Projects Transport.webp",
+  "corporate-staff-transportation": "Corporate & Staff Transportation.webp",
+  "industrial-factory-transport-modon": "Industrial & Factory Logistics (MODON).webp",
+  "school-university-bus-rental": "Schools, Universities & Academic Fleets.webp",
+  "hospital-healthcare-staff-transport": "Hospital & Healthcare Staff Shuttles.webp",
+  "hajj-umrah-bus-transport": "Hajj, Umrah & Religious Tourism Transport.webp",
+  "events-exhibitions-vip-transport": "Hotels, Events & Exhibitions Transport.webp",
+  "manpower-agency-bus-leasing": "Manpower & Recruitment Agency Fleets.webp",
+  "airport-crew-shuttle-riyadh": "Aviation Crew & Airport Ground Operations.webp",
+  "oil-gas-contractors-transport": "Oil, Gas & Energy Contractors Transport.webp",
+};
+
+export function getIndustryServiceImage(slug: IndustryServiceSlug) {
+  return `/images/Industry-Transport-Services-Graphics/${industryServiceImageFiles[slug]}`;
+}
+
 export const industryServices: Record<IndustryServiceSlug, IndustryService> = {
   "construction-mega-projects-transport": {
-    images: [1, 2],
     name: { en: "Construction & mega-project transport", ar: "نقل مشاريع الإنشاءات والمشاريع الكبرى" },
     title: { en: "Construction Project Bus Transport in Saudi Arabia", ar: "نقل حافلات مشاريع الإنشاءات في المملكة العربية السعودية" },
     description: {
@@ -70,7 +85,6 @@ export const industryServices: Record<IndustryServiceSlug, IndustryService> = {
     },
   },
   "corporate-staff-transportation": {
-    images: [3, 4],
     name: { en: "Corporate staff transportation", ar: "نقل موظفي الشركات" },
     title: { en: "Corporate Staff Transport Contracts in Riyadh and KSA", ar: "نقل موظفي الشركات بالرياض وعقود الحافلات الشهرية بالسعودية" },
     description: {
@@ -108,7 +122,6 @@ export const industryServices: Record<IndustryServiceSlug, IndustryService> = {
     },
   },
   "industrial-factory-transport-modon": {
-    images: [5, 6],
     name: { en: "Industrial and MODON factory transport", ar: "نقل المصانع والمدن الصناعية" },
     title: { en: "MODON Factory Bus Rental & Staff Transport in Saudi Arabia", ar: "نقل عمال مصانع مدن وتأجير الحافلات الصناعية السعودية" },
     description: {
@@ -146,7 +159,6 @@ export const industryServices: Record<IndustryServiceSlug, IndustryService> = {
     },
   },
   "school-university-bus-rental": {
-    images: [7, 8],
     name: { en: "School and university bus rental", ar: "تأجير باصات المدارس والجامعات" },
     title: { en: "School and University Bus Rental in Saudi Arabia KSA", ar: "تأجير حافلات المدارس والجامعات ونقل الطلاب في السعودية" },
     description: {
@@ -184,7 +196,6 @@ export const industryServices: Record<IndustryServiceSlug, IndustryService> = {
     },
   },
   "hospital-healthcare-staff-transport": {
-    images: [9, 10],
     name: { en: "Hospital and healthcare staff transport", ar: "نقل كوادر المستشفيات والرعاية الصحية" },
     title: { en: "Hospital Staff Shuttle and Healthcare Bus Rental KSA", ar: "نقل كوادر المستشفيات وتأجير حافلات القطاع الصحي بالرياض" },
     description: {
@@ -222,7 +233,6 @@ export const industryServices: Record<IndustryServiceSlug, IndustryService> = {
     },
   },
   "hajj-umrah-bus-transport": {
-    images: [11, 12],
     name: { en: "Hajj and Umrah bus transport", ar: "نقل الحجاج والمعتمرين بالحافلات" },
     title: { en: "Hajj and Umrah Group Bus Transport in Saudi Arabia", ar: "نقل مجموعات الحج والعمرة بالحافلات في السعودية مكة والمدينة" },
     description: {
@@ -260,7 +270,6 @@ export const industryServices: Record<IndustryServiceSlug, IndustryService> = {
     },
   },
   "events-exhibitions-vip-transport": {
-    images: [13, 14],
     name: { en: "Events, exhibitions and VIP transport", ar: "نقل الفعاليات والمعارض وكبار الشخصيات" },
     title: { en: "Event Shuttle and VIP Transport for Riyadh Events KSA", ar: "نقل الفعاليات والمعارض وخدمات كبار الشخصيات بالرياض" },
     description: {
@@ -298,7 +307,6 @@ export const industryServices: Record<IndustryServiceSlug, IndustryService> = {
     },
   },
   "manpower-agency-bus-leasing": {
-    images: [15, 16],
     name: { en: "Manpower agency bus leasing", ar: "تأجير الحافلات لوكالات القوى العاملة" },
     title: { en: "Manpower Agency Bus Leasing and Staff Shuttles KSA", ar: "تأجير حافلات وكالات القوى العاملة ونقل العمالة في المملكة" },
     description: {
@@ -336,7 +344,6 @@ export const industryServices: Record<IndustryServiceSlug, IndustryService> = {
     },
   },
   "airport-crew-shuttle-riyadh": {
-    images: [17, 18],
     name: { en: "Airport crew shuttle in Riyadh", ar: "نقل أطقم الطيران في الرياض" },
     title: { en: "Riyadh Airport Crew Shuttle and Aviation Transport", ar: "نقل أطقم الطيران وخدمات مطار الرياض على مدار الساعة" },
     description: {
@@ -374,7 +381,6 @@ export const industryServices: Record<IndustryServiceSlug, IndustryService> = {
     },
   },
   "oil-gas-contractors-transport": {
-    images: [19, 20],
     name: { en: "Oil, gas and energy contractor transport", ar: "نقل مقاولي النفط والغاز والطاقة" },
     title: { en: "Oil and Gas Contractor Bus Transport in Saudi Arabia", ar: "نقل مقاولي النفط والغاز والطاقة للشركات في السعودية" },
     description: {

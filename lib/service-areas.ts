@@ -10,8 +10,7 @@ export type ServiceCity = {
   name: Localized;
   seoName: Localized;
   region: RegionKey;
-  imageNumber: number;
-  fleetImageNumber: number;
+  images: string[];
   keywords: LocalizedList;
   districts: LocalizedList;
   industrialHubs: LocalizedList;
@@ -37,8 +36,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Riyadh", ar: "الرياض" },
     seoName: { en: "Riyadh", ar: "الرياض" },
     region: "central",
-    imageNumber: 21,
-    fleetImageNumber: 1,
+    images: ["/images/images-of-location/Riyadh.webp", "/images/images-of-location/riyadh v2.webp"],
     keywords: {
       en: ["bus rental Riyadh", "Coaster rental Riyadh", "staff transport Riyadh"],
       ar: ["تأجير باصات الرياض", "حافلات الرياض", "نقل موظفين الرياض", "باص الرياض"],
@@ -63,8 +61,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Dammam", ar: "الدمام" },
     seoName: { en: "Dammam", ar: "الدمام" },
     region: "eastern",
-    imageNumber: 22,
-    fleetImageNumber: 2,
+    images: ["/images/images-of-location/Dammam.webp", "/images/images-of-location/dammam v2.webp"],
     keywords: {
       en: ["bus rental Dammam", "Coaster bus rental Dammam", "Dammam to Riyadh bus"],
       ar: ["تأجير باصات الدمام", "نقل موظفين الدمام", "ايجار كوستر الدمام"],
@@ -89,8 +86,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Jeddah", ar: "جدة" },
     seoName: { en: "Jeddah", ar: "جدة" },
     region: "western",
-    imageNumber: 23,
-    fleetImageNumber: 3,
+    images: ["/images/images-of-location/Jeddah.webp", "/images/images-of-location/jeddah v2.webp", "/images/images-of-location/Jeddah 2.webp"],
     keywords: {
       en: ["bus rental Jeddah", "Coaster rental Jeddah", "Jeddah to Makkah group bus"],
       ar: ["حافلات جدة", "تأجير باصات جدة", "ايجار كوستر جدة"],
@@ -115,8 +111,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Makkah", ar: "مكة المكرمة" },
     seoName: { en: "Makkah", ar: "مكة" },
     region: "western",
-    imageNumber: 24,
-    fleetImageNumber: 4,
+    images: ["/images/images-of-location/makkah.webp", "/images/images-of-location/makkah v2.webp"],
     keywords: {
       en: ["Makkah bus rental", "Umrah group Coaster Makkah", "Makkah to Madinah bus"],
       ar: ["تأجير باصات مكة", "نقل معتمرين مكة والمدينة", "باصات كوستر مكة"],
@@ -141,8 +136,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Madinah", ar: "المدينة المنورة" },
     seoName: { en: "Madinah", ar: "المدينة" },
     region: "western",
-    imageNumber: 25,
-    fleetImageNumber: 5,
+    images: ["/images/images-of-location/Madinah.webp", "/images/images-of-location/madinah v2.webp"],
     keywords: {
       en: ["Madinah bus rental", "pilgrim shuttle Madinah", "Madinah to Riyadh group bus"],
       ar: ["حافلات المدينة", "تأجير باصات المدينة المنورة", "نقل زوار المدينة المنورة"],
@@ -167,8 +161,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Taif", ar: "الطائف" },
     seoName: { en: "Taif", ar: "الطائف" },
     region: "western",
-    imageNumber: 26,
-    fleetImageNumber: 6,
+    images: ["/images/images-of-location/Taif.webp", "/images/images-of-location/taif v2.webp"],
     keywords: {
       en: ["bus rental Taif", "Taif tourist Coaster rental", "Makkah to Taif group bus"],
       ar: ["تأجير باصات الطائف", "ايجار كوستر الطائف", "نقل سياحي الطائف"],
@@ -193,8 +186,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Tabuk", ar: "تبوك" },
     seoName: { en: "Tabuk", ar: "تبوك" },
     region: "northern",
-    imageNumber: 27,
-    fleetImageNumber: 7,
+    images: ["/images/images-of-location/tabuk.webp", "/images/images-of-location/tabuk v2.webp"],
     keywords: {
       en: ["bus rental Tabuk", "Tabuk contractor staff transport", "Tabuk to NEOM shuttle"],
       ar: ["تأجير باصات تبوك", "نقل موظفين ومقاولين تبوك", "باصات تبوك نيوم"],
@@ -219,8 +211,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Hafar Al Batin", ar: "حفر الباطن" },
     seoName: { en: "Hafar Al Batin", ar: "حفر الباطن" },
     region: "eastern",
-    imageNumber: 28,
-    fleetImageNumber: 8,
+    images: ["/images/images-of-location/hafar-al-batin.webp", "/images/images-of-location/hafar v2.webp"],
     keywords: {
       en: ["bus rental Hafar Al Batin", "staff Coaster Hafar Al Batin"],
       ar: ["تأجير باصات حفر الباطن", "نقل موظفين حفر الباطن"],
@@ -245,8 +236,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Abha", ar: "أبها" },
     seoName: { en: "Abha", ar: "أبها" },
     region: "southern",
-    imageNumber: 29,
-    fleetImageNumber: 9,
+    images: ["/images/images-of-location/abha.webp", "/images/images-of-location/abha v2.webp"],
     keywords: {
       en: ["bus rental Abha", "Asir tourist Coaster rental", "Abha staff shuttle"],
       ar: ["تأجير باصات أبها", "نقل سياحي وموظفين أبها عسير"],
@@ -271,8 +261,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Jubail", ar: "الجبيل" },
     seoName: { en: "Jubail", ar: "الجبيل" },
     region: "eastern",
-    imageNumber: 30,
-    fleetImageNumber: 10,
+    images: ["/images/images-of-location/Jubail-Saudi.webp", "/images/images-of-location/jubail v2.webp"],
     keywords: {
       en: ["Jubail Industrial City bus rental", "Jubail contractor Coaster", "Dammam to Jubail bus"],
       ar: ["تأجير باصات الجبيل الصناعية", "نقل عمال شركات الجبيل", "باصات مقاولين الجبيل"],
@@ -297,8 +286,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Al Khobar", ar: "الخبر" },
     seoName: { en: "Al Khobar", ar: "الخبر" },
     region: "eastern",
-    imageNumber: 31,
-    fleetImageNumber: 11,
+    images: ["/images/images-of-location/Al Khobar.webp", "/images/images-of-location/khobar v2.webp"],
     keywords: {
       en: ["bus rental Al Khobar", "corporate shuttle Khobar", "Khobar Coaster rental"],
       ar: ["تأجير باصات الخبر", "نقل موظفين شركات الخبر", "ايجار كوستر الخبر"],
@@ -323,8 +311,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Yanbu", ar: "ينبع" },
     seoName: { en: "Yanbu", ar: "ينبع" },
     region: "western",
-    imageNumber: 32,
-    fleetImageNumber: 12,
+    images: ["/images/images-of-location/Yanbu.webp", "/images/images-of-location/yanbu v2.webp"],
     keywords: {
       en: ["Yanbu industrial bus rental", "MODON Yanbu worker transport", "Yanbu contractor Coaster"],
       ar: ["تأجير باصات ينبع الصناعية", "نقل عمال مصانع ينبع"],
@@ -349,8 +336,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "NEOM Sharma", ar: "نيوم شرما" },
     seoName: { en: "NEOM Sharma", ar: "نيوم شرما" },
     region: "northern",
-    imageNumber: 33,
-    fleetImageNumber: 13,
+    images: ["/images/images-of-location/neom-sharma.webp", "/images/images-of-location/neom v2.webp"],
     keywords: {
       en: ["NEOM bus rental", "Sharma Oxagon contractor transport", "NEOM Coaster lease"],
       ar: ["تأجير باصات نيوم شرما", "نقل مهندسين ومقاولين مشاريع نيوم"],
@@ -375,8 +361,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Al Kharj", ar: "الخرج" },
     seoName: { en: "Al Kharj", ar: "الخرج" },
     region: "central",
-    imageNumber: 34,
-    fleetImageNumber: 14,
+    images: ["/images/images-of-location/al-kharj.webp", "/images/images-of-location/alkharj v2.webp"],
     keywords: {
       en: ["bus rental Al Kharj", "Al Kharj industrial worker bus", "Riyadh to Al Kharj shuttle"],
       ar: ["تأجير باصات الخرج", "نقل عمال وموظفين الخرج"],
@@ -401,8 +386,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Buraydah, Qassim", ar: "بريدة، القصيم" },
     seoName: { en: "Buraydah-Qassim", ar: "بريدة القصيم" },
     region: "central",
-    imageNumber: 35,
-    fleetImageNumber: 15,
+    images: ["/images/images-of-location/buraydah.webp", "/images/images-of-location/buraydah v2.webp"],
     keywords: {
       en: ["bus rental Buraydah Qassim", "Qassim staff transport", "Buraidah to Riyadh bus"],
       ar: ["تأجير باصات بريدة القصيم", "نقل موظفين وطلاب القصيم"],
@@ -427,8 +411,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Al-Ahsa (Hofuf)", ar: "الأحساء (الهفوف)" },
     seoName: { en: "Al-Ahsa Hofuf", ar: "الأحساء الهفوف" },
     region: "eastern",
-    imageNumber: 36,
-    fleetImageNumber: 16,
+    images: ["/images/images-of-location/al-ahsa-hofuf.webp", "/images/images-of-location/ahsa v2.webp"],
     keywords: {
       en: ["bus rental Al Ahsa Hofuf", "Eastern Province staff shuttle Hofuf"],
       ar: ["تأجير باصات الاحساء الهفوف", "نقل موظفين وعمال الاحساء"],
@@ -453,8 +436,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Dhahran", ar: "الظهران" },
     seoName: { en: "Dhahran", ar: "الظهران" },
     region: "eastern",
-    imageNumber: 37,
-    fleetImageNumber: 17,
+    images: ["/images/images-of-location/dhahran.webp", "/images/images-of-location/dhahran v2.webp"],
     keywords: {
       en: ["bus rental Dhahran", "energy contractor bus Dhahran", "Dhahran staff Coaster"],
       ar: ["تأجير باصات الظهران", "نقل موظفين ومقاولين الظهران"],
@@ -479,8 +461,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Rabigh and KAEC", ar: "رابغ ومدينة الملك عبدالله الاقتصادية" },
     seoName: { en: "Rabigh-KAEC", ar: "رابغ وKAEC" },
     region: "western",
-    imageNumber: 38,
-    fleetImageNumber: 18,
+    images: ["/images/images-of-location/rabigh-kaec.webp", "/images/images-of-location/rabigh v2.webp"],
     keywords: {
       en: ["Rabigh bus rental", "KAEC staff transport", "King Abdullah Economic City shuttle"],
       ar: ["تأجير باصات رابغ", "نقل موظفين مدينة الملك عبدالله الاقتصادية"],
@@ -505,8 +486,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Khamis Mushait", ar: "خميس مشيط" },
     seoName: { en: "Khamis Mushait", ar: "خميس مشيط" },
     region: "southern",
-    imageNumber: 39,
-    fleetImageNumber: 19,
+    images: ["/images/images-of-location/khamis-mushait.webp", "/images/images-of-location/khamis v2.webp"],
     keywords: {
       en: ["bus rental Khamis Mushait", "Khamis Mushait staff worker bus"],
       ar: ["تأجير باصات خميس مشيط", "نقل عمال وموظفين خميس مشيط"],
@@ -531,8 +511,7 @@ export const serviceCities: ServiceCity[] = [
     name: { en: "Jazan", ar: "جازان" },
     seoName: { en: "Jazan", ar: "جازان" },
     region: "southern",
-    imageNumber: 40,
-    fleetImageNumber: 20,
+    images: ["/images/images-of-location/jazan.webp", "/images/images-of-location/jazan v2.webp"],
     keywords: {
       en: ["Jazan Economic City bus rental", "Jizan industrial contractor shuttle"],
       ar: ["تأجير باصات جازان", "نقل عمال مدينة جازان الاقتصادية"],

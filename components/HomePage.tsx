@@ -5,6 +5,7 @@ import { IconCard } from "@/components/IconCard";
 import { OperationalTrustStrip } from "@/components/OperationalTrustStrip";
 import { QuickAnswer } from "@/components/QuickAnswer";
 import { getCopy, type Locale } from "@/lib/content";
+import { getIndustryService, getIndustryServiceImage } from "@/lib/industry-services";
 import { getQuickAnswer } from "@/lib/seo";
 
 function RouteArtwork({ locale }: { locale: Locale }) {
@@ -64,18 +65,27 @@ export function HomePage({ locale }: { locale: Locale }) {
             <p>{home.servicesIntro}</p>
           </div>
           <div className="card-grid service-card-grid">
-            {home.services.map((card) => (
-              <IconCard
-                key={card.title}
-                {...card}
-                detailsLink={card.serviceSlug
-                  ? {
-                      href: `${servicesUrl}/${card.serviceSlug}`,
-                      label: locale === "ar" ? "تفاصيل الخدمة" : "View Service Details",
-                    }
-                  : undefined}
-              />
-            ))}
+            {home.services.map((card) => {
+              const service = card.serviceSlug ? getIndustryService(card.serviceSlug) : undefined;
+              return (
+                <IconCard
+                  key={card.title}
+                  {...card}
+                  artwork={card.serviceSlug && service
+                    ? {
+                        src: getIndustryServiceImage(card.serviceSlug),
+                        alt: service.imageAlts[0][locale],
+                      }
+                    : undefined}
+                  detailsLink={card.serviceSlug
+                    ? {
+                        href: `${servicesUrl}/${card.serviceSlug}`,
+                        label: locale === "ar" ? "تفاصيل الخدمة" : "View Service Details",
+                      }
+                    : undefined}
+                />
+              );
+            })}
           </div>
         </div>
       </section>
