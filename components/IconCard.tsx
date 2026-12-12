@@ -131,22 +131,37 @@ export function IconCard({
 
   return (
     <article className={`info-card${artwork ? " info-card-with-artwork" : ""}`}>
-      <span className="card-icon" aria-hidden="true"><Icon size={21} /></span>
-      <h3>{title}</h3>
-      <p>{description}</p>
       {artwork ? (
-        <div className="service-card-artwork-row">
+        <div className="service-card-artwork-frame">
           <Image
             className="service-card-artwork"
             src={artwork.src}
             alt={artwork.alt}
-            width={600}
-            height={400}
-            sizes="(max-width: 600px) 90px, 110px"
+            width={1500}
+            height={1061}
+            sizes="(max-width: 600px) calc(100vw - 72px), (max-width: 900px) 44vw, 29vw"
+            unoptimized
           />
+          <span className="card-icon service-card-overlay-icon" aria-hidden="true">
+            <Icon size={21} />
+          </span>
+        </div>
+      ) : (
+        <span className="card-icon" aria-hidden="true"><Icon size={21} /></span>
+      )}
+      {artwork ? (
+        <div className="service-card-content">
+          <h3>{title}</h3>
+          <p>{description}</p>
           <div className="service-card-artwork-links">{links}</div>
         </div>
-      ) : links}
+      ) : (
+        <>
+          <h3>{title}</h3>
+          <p>{description}</p>
+          {links}
+        </>
+      )}
     </article>
   );
 }

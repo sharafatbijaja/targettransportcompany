@@ -43,7 +43,7 @@ const industryServiceImageFiles: Record<IndustryServiceSlug, string> = {
 };
 
 export function getIndustryServiceImage(slug: IndustryServiceSlug) {
-  return `/images/Industry-Transport-Services-Graphics/${industryServiceImageFiles[slug]}`;
+  return `/images/Industry-Transport-Services-Graphics/${encodeURIComponent(industryServiceImageFiles[slug])}`;
 }
 
 export const industryServices: Record<IndustryServiceSlug, IndustryService> = {

@@ -535,6 +535,10 @@ html[data-theme="dark"] .brand-logo-theme .brand-logo-dark,
   grid-template-columns: 1fr;
 }
 
+.vehicle-pricing-grid.fleet-overview-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
 .vehicle-pricing-card.services-overview-card {
   width: 100%;
   padding: 0;
@@ -1091,6 +1095,65 @@ html[data-theme="dark"] .fleet-feature-art {
   gap: 20px;
 }
 
+.fleet-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  padding: clamp(20px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.fleet-detail-image-column {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.fleet-detail-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fleet-detail-copy {
+  min-width: 0;
+}
+
+.fleet-detail-copy .vehicle-pricing-title {
+  margin-top: 8px;
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.fleet-detail-copy > p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.fleet-detail-features {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.fleet-detail-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.fleet-detail-features svg {
+  flex: 0 0 auto;
+  color: var(--green-deep);
+}
+
 .fleet-comparison-card {
   min-width: 0;
 }
@@ -1557,30 +1620,54 @@ html[data-theme="dark"] .service-card-grid .text-link:hover {
 .info-card-with-artwork {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  padding: 0;
 }
 
-.service-card-artwork-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 16px;
+.service-card-grid .info-card-with-artwork {
+  padding: 0;
+}
+
+.service-card-artwork-frame {
+  position: relative;
+  width: 100%;
+  flex: 0 0 auto;
+  background: var(--surface-soft);
+  line-height: 0;
 }
 
 .service-card-artwork {
-  width: 96px;
-  height: 68px;
-  flex: 0 0 auto;
-  border-radius: 9px;
-  object-fit: cover;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.service-card-overlay-icon {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  border: 2px solid var(--surface);
+  box-shadow: 0 4px 12px rgb(23 53 88 / 18%);
+}
+
+.service-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 24px 24px;
+}
+
+.service-card-content h3 {
+  margin-top: 0;
 }
 
 .service-card-artwork-links {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 6px;
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 .service-card-artwork-links .text-link {
@@ -2173,6 +2260,10 @@ html[data-theme="dark"] .service-card-grid .text-link:hover {
   }
 
   .vehicle-pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fleet-detail-layout {
     grid-template-columns: 1fr;
   }
 

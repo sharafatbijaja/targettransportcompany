@@ -141,9 +141,10 @@ export function IndustryServicePage({
                 className="vehicle-pricing-image"
                 src={getIndustryServiceImage(slug)}
                 alt={service.imageAlts[0][locale]}
-                width={1140}
-                height={878}
+                width={1500}
+                height={1061}
                 sizes="(max-width: 840px) calc(100vw - 80px), 520px"
+                unoptimized
               />
               <figcaption className="vehicle-pricing-title">
                 {service.imageAlts[0][locale]}

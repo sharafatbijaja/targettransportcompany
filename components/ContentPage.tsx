@@ -48,14 +48,40 @@ const pageImages: Record<
   ],
   fleet: [
     {
-      src: "/images/higer-bus-51seats.webp",
-      caption: { en: "Higer 51-seater bus", ar: "حافلة هايجر 51 راكباً" },
-      alt: { en: "51-seat Higer bus available for monthly rental with driver", ar: "حافلة هايجر 51 راكباً متاحة للإيجار الشهري مع سائق" },
+      src: "/images/Toyota Coaster 22 Seats.webp",
+      caption: {
+        en: "Toyota Coaster 22-seater — SAR 15,000/month or SAR 700/day; driver, dual A/C, heater and fuel included.",
+        ar: "تويوتا كوستر 22 راكباً — 15,000 ريال شهرياً أو 700 ريال يومياً؛ يشمل سائقاً وتكييفاً مزدوجاً ومدفأة ووقوداً.",
+      },
+      alt: {
+        en: "22-seat Toyota Coaster bus rental in Riyadh for staff transport with driver and fuel included",
+        ar: "تأجير حافلة تويوتا كوستر 22 راكباً لنقل الموظفين في الرياض مع سائق ووقود",
+      },
+      unoptimized: true,
     },
     {
-      src: "/images/toyota-coaster-2026.webp",
-      caption: { en: "Toyota Coaster fleet", ar: "أسطول تويوتا كوستر" },
-      alt: { en: "Toyota Coaster bus rental in Riyadh for corporate transport", ar: "تأجير باص تويوتا كوستر في الرياض لنقل الشركات" },
+      src: "/images/Toyota Coaster 30 Seats.webp",
+      caption: {
+        en: "Toyota Coaster 30-seater — custom contract pricing; company driver and fuel included.",
+        ar: "تويوتا كوستر 30 راكباً — السعر وفق عقد مخصص؛ يشمل سائق الشركة والوقود.",
+      },
+      alt: {
+        en: "30-seat Toyota Coaster for company staff transport in Saudi Arabia with driver and fuel",
+        ar: "تويوتا كوستر 30 راكباً لنقل موظفي الشركات في السعودية مع سائق ووقود",
+      },
+      unoptimized: true,
+    },
+    {
+      src: "/images/Higer Bus - 51 Seats.webp",
+      caption: {
+        en: "Higer 51-seater — SAR 17,000/month; driver, heavy-duty A/C, heater and fuel included.",
+        ar: "حافلة هايجر 51 راكباً — 17,000 ريال شهرياً؛ تشمل سائقاً وتكييفاً قوياً ومدفأة ووقوداً.",
+      },
+      alt: {
+        en: "51-seat Higer bus rental in Saudi Arabia for monthly staff transport with driver",
+        ar: "تأجير حافلة هايجر 51 راكباً في السعودية لنقل الموظفين شهرياً مع سائق",
+      },
+      unoptimized: true,
     },
   ],
   booking: [
@@ -158,7 +184,7 @@ export function ContentPage({
         intro={pageKey === "booking" ? "" : page.intro}
       />
       {quickAnswer && <QuickAnswer locale={locale} answer={quickAnswer} />}
-      {pageKey !== "booking" && (
+      {pageKey !== "booking" && pageKey !== "contact" && (
         <section className="content-section page-image-section pb-0">
           <div className="container">
             {pageKey !== "about" && pageKey !== "services" && (
@@ -169,15 +195,15 @@ export function ContentPage({
                 </div>
               </div>
             )}
-            <div className={`vehicle-pricing-grid${pageKey === "about" ? " about-image-only-grid" : ""}${pageKey === "services" ? " services-overview-grid" : ""}`}>
+            <div className={`vehicle-pricing-grid${pageKey === "about" ? " about-image-only-grid" : ""}${pageKey === "services" ? " services-overview-grid" : ""}${pageKey === "fleet" ? " fleet-overview-grid" : ""}`}>
               {pageImages[pageKey].map((image) => (
                 <figure className={`vehicle-pricing-card${pageKey === "about" ? " about-image-only-card" : ""}${pageKey === "services" ? " services-overview-card" : ""}`} key={image.src}>
                   <Image
                     className={pageKey === "about" ? "about-main-image" : pageKey === "services" ? "services-overview-image" : "vehicle-pricing-image"}
                     src={image.src}
                     alt={image.alt[locale]}
-                    width={pageKey === "about" ? 1112 : pageKey === "services" ? 1160 : image.unoptimized ? 900 : 1200}
-                    height={pageKey === "about" ? 405 : pageKey === "services" ? 650 : image.unoptimized ? 586 : 800}
+                    width={pageKey === "about" ? 1112 : pageKey === "services" ? 1160 : pageKey === "fleet" ? 1567 : image.unoptimized ? 900 : 1200}
+                    height={pageKey === "about" ? 405 : pageKey === "services" ? 650 : pageKey === "fleet" ? 1207 : image.unoptimized ? 586 : 800}
                     sizes={pageKey === "about"
                       ? "(max-width: 1208px) calc(100vw - 48px), 1160px"
                       : pageKey === "services"

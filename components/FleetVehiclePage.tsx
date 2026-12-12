@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BadgeCheck } from "lucide-react";
 import { FleetComparisonTable } from "@/components/FleetComparisonTable";
 import { PageIntro } from "@/components/PageIntro";
 import { QuickAnswer } from "@/components/QuickAnswer";
@@ -29,40 +29,35 @@ export function FleetVehiclePage({
       <QuickAnswer locale={locale} answer={getQuickAnswer(locale, vehicleKey)} />
       <section className="content-section">
         <div className="container">
-          <div className="vehicle-pricing-grid">
-            <article className="vehicle-pricing-card">
+          <div className="fleet-detail-layout">
+            <div className="fleet-detail-image-column">
               <Image
-                className="vehicle-pricing-image"
+                className="fleet-detail-image"
                 src={vehicle.image}
                 alt={vehicle.imageAlt}
-                width={1640}
-                height={640}
-                sizes="(max-width: 840px) calc(100vw - 80px), 520px"
-              />
-              <h2 className="vehicle-pricing-title">{vehicle.heading}</h2>
-              <p>{vehicle.description}</p>
-            </article>
-            <article className="vehicle-pricing-card">
-              <Image
-                className="vehicle-pricing-image"
-                src="/images/saudi-routes-hero.svg"
-                alt={vehicle.coverageImageAlt}
-                width={900}
-                height={586}
-                sizes="(max-width: 840px) calc(100vw - 80px), 520px"
+                width={1567}
+                height={1207}
+                sizes="(max-width: 820px) calc(100vw - 72px), (max-width: 1200px) 50vw, 560px"
                 unoptimized
               />
-              <h2 className="vehicle-pricing-title">
-                {locale === "ar" ? "تأجير حافلات الشركات في السعودية" : "Corporate bus rental across Saudi Arabia"}
-              </h2>
-              <p>{vehicle.coverageDescription}</p>
-            </article>
-          </div>
-          <div className="vehicle-booking-cta">
-            <Link className="button button-primary" href={`/${locale}/booking`}>
-              {locale === "ar" ? "اطلب عرض سعر" : "Request a quote"}
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
+            </div>
+            <div className="fleet-detail-copy">
+              <span className="section-eyebrow">{vehicle.name}</span>
+              <h2 className="vehicle-pricing-title">{vehicle.heading}</h2>
+              <p>{vehicle.description}</p>
+              <ul className="fleet-detail-features">
+                {vehicle.features.map((feature) => (
+                  <li key={feature}>
+                    <BadgeCheck size={18} aria-hidden="true" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link className="button button-primary" href={`/${locale}/booking`}>
+                {locale === "ar" ? "اطلب عرض سعر" : "Request a quote"}
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
