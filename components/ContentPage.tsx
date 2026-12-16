@@ -97,18 +97,7 @@ const pageImages: Record<
       unoptimized: true,
     },
   ],
-  "special-offers": [
-    {
-      src: "/images/higer-bus-51seats.webp",
-      caption: { en: "Monthly Higer bus contracts", ar: "عقود حافلات هايجر الشهرية" },
-      alt: { en: "Higer bus for monthly corporate rental in Saudi Arabia", ar: "حافلة هايجر للإيجار الشهري للشركات في السعودية" },
-    },
-    {
-      src: "/images/toyota-coaster-2026.webp",
-      caption: { en: "Coaster contract options", ar: "خيارات عقود كوستر" },
-      alt: { en: "Toyota Coaster for monthly company transport contracts", ar: "تويوتا كوستر لعقود نقل الشركات الشهرية" },
-    },
-  ],
+  "special-offers": [],
   partners: [
     {
       src: "/images/target-transport-company-img.jpeg",
@@ -184,7 +173,7 @@ export function ContentPage({
         intro={pageKey === "booking" ? "" : page.intro}
       />
       {quickAnswer && <QuickAnswer locale={locale} answer={quickAnswer} />}
-      {pageKey !== "booking" && pageKey !== "contact" && (
+      {pageKey !== "booking" && pageKey !== "contact" && pageKey !== "special-offers" && (
         <section className="content-section page-image-section pb-0">
           <div className="container">
             {pageKey !== "about" && pageKey !== "services" && (
@@ -393,11 +382,37 @@ export function ContentPage({
       {pageKey === "special-offers" && (
         <section className="content-section section-muted offer-placeholder-section">
           <div className="container">
-            <div className="offer-placeholder-grid" aria-label={locale === "ar" ? "أماكن صور العروض" : "Offer image placeholders"}>
-              {[0, 1, 2].map((index) => (
-                <div className="offer-image-placeholder" key={index} aria-hidden="true">
-                  <span>{locale === "ar" ? "صورة العرض" : "Offer image"}</span>
-                </div>
+            <div className="offer-image-grid" aria-label={locale === "ar" ? "عروض عقود النقل" : "Transport contract offers"}>
+              {[
+                {
+                  src: "/images/offer-6-month.webp",
+                  alt: locale === "ar"
+                    ? "عرض عقد تويوتا كوستر والنقل المؤسسي لمدة 6 أشهر في السعودية"
+                    : "6-month Toyota Coaster and corporate bus transport contract offer in Saudi Arabia",
+                },
+                {
+                  src: "/images/offer-12-month.webp",
+                  alt: locale === "ar"
+                    ? "عرض عقد أسطول حافلات مخصص لمدة 12 شهراً للمشاريع الكبرى في السعودية"
+                    : "12-month dedicated bus fleet rental contract offer for major projects in Saudi Arabia",
+                },
+                {
+                  src: "/images/offer-24-month.webp",
+                  alt: locale === "ar"
+                    ? "عرض عقد نقل مؤسسي لمدة 24 شهراً لعمليات متعددة المواقع في السعودية"
+                    : "24-month enterprise transport contract offer for multi-site operations in Saudi Arabia",
+                },
+              ].map((offer) => (
+                <figure className="offer-image-card" key={offer.src}>
+                  <Image
+                    className="offer-image"
+                    src={offer.src}
+                    alt={offer.alt}
+                    width={1545}
+                    height={1999}
+                    sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 1160px) calc((100vw - 64px) / 3), 365px"
+                  />
+                </figure>
               ))}
             </div>
           </div>
