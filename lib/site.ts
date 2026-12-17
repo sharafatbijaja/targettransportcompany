@@ -35,8 +35,8 @@ export const businessNap = {
       contactType: "management",
     },
     {
-      label: { en: "Operations & Support", ar: "العمليات والدعم" },
-      number: "0564927110",
+      label: { en: "Operations & inquiries", ar: "العمليات والاستفسارات" },
+      number: "0504828229",
       contactType: "customer support",
     },
     {
@@ -44,7 +44,7 @@ export const businessNap = {
         en: "Bookings, Rates & Client Deals",
         ar: "الحجوزات والأسعار واتفاقيات العملاء",
       },
-      number: "0504828229",
+      number: "0574302057",
       contactType: "sales",
     },
   ],

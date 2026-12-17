@@ -19,10 +19,11 @@ import {
   type PhoneNumber,
 } from "@/utils/analytics";
 
-const phoneDepartments: Record<Exclude<PhoneNumber, "0574302057">, Department> = {
+const phoneDepartments: Record<PhoneNumber, Department> = {
   "0540328480": "CEO",
   "0564927110": "Operations",
-  "0504828229": "Bookings",
+  "0504828229": "Operations",
+  "0574302057": "Bookings",
 };
 
 const pageImages: Record<

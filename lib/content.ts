@@ -36,7 +36,7 @@ type Card = {
   icon: string;
   serviceSlug?: IndustryServiceSlug;
   detailSlug?: "toyota-coaster-22-seater" | "toyota-coaster-30-seater" | "higer-51-seater-bus";
-  phoneContacts?: { label: string; number: Exclude<PhoneNumber, "0574302057"> }[];
+  phoneContacts?: { label: string; number: PhoneNumber }[];
   email?: string;
 };
 type Section = {
