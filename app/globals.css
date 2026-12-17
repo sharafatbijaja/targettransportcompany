@@ -517,7 +517,7 @@ html[data-theme="dark"] .brand-logo-theme .brand-logo-dark,
     border-radius: inherit;
     background: url("/images/ai-intro-card-bg.webp") center / cover no-repeat;
     content: "";
-    opacity: 0.1;
+    opacity: 0.03;
     pointer-events: none;
 }
 .quick-answer-card > * {
